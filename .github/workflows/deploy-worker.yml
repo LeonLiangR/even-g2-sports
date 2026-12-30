@@ -1,0 +1,52 @@
+name: Deploy Cloudflare Worker
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'worker/**'
+      - 'shared/**'
+      - 'package.json'
+      - '.github/workflows/deploy-worker.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-worker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Type-check Cloudflare Worker
+        run: npm run worker:check
+
+      - name: Configure optional KV namespace from repository variable
+        if: ${{ vars.SPORTS_KV_ID != '' }}
+        run: |
+          python3 -c '
+          from pathlib import Path
+          p = Path("worker/wrangler.toml")
+          txt = p.read_text(encoding="utf-8")
+          kv_id = "${{ vars.SPORTS_KV_ID }}".strip()
+          if "[[kv_namespaces]]" not in txt or "# [[kv_namespaces]]" in txt:
+              txt += f"\n[[kv_namespaces]]\nbinding = \"SPORTS_KV\"\nid = \"{kv_id}\"\n"
+              p.write_text(txt, encoding="utf-8")
+          '
+
+      - name: Deploy Worker to Cloudflare
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config worker/wrangler.toml

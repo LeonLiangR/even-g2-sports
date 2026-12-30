@@ -1,0 +1,926 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-30T12:44:51.284713Z",
+  "updatedAtDisplay": "12/30 20:44",
+  "source": "bundled-cache",
+  "nextPollSec": 120,
+  "liveCount": 0,
+  "widget": {
+    "card1": "CRY vs BOU\nEPL · Tmr 03:30",
+    "card2": "FUL vs ARS\nEPL · Tmr 03:30",
+    "card3": "MAN vs SUN\nEPL · Tmr 03:30",
+    "card4": "IPS vs CHE\nEPL · Tmr 04:15",
+    "exp1": "[EPL] CRY vs BOU · Tmr 03:30\nC Palace vs Bournemouth",
+    "exp2": "[EPL] FUL vs ARS · Tmr 03:30\nFulham vs Arsenal",
+    "exp3": "[EPL] MAN vs SUN · Tmr 03:30\nMan Utd vs Sunderland",
+    "exp4": "[EPL] IPS vs CHE · Tmr 04:15\nIpswich vs Chelsea"
+  },
+  "items": [
+    {
+      "id": "soccer:401879193",
+      "sport": "soccer",
+      "leagueTag": "EPL",
+      "leagueSlug": "eng.1",
+      "state": "pre",
+      "startTime": "2026-12-30T19:30:00Z",
+      "statusShort": "Tmr 03:30",
+      "statusDetail": "Tmr 03:30",
+      "isFollowed": true,
+      "followedCount": 1,
+      "home": {
+        "id": "384",
+        "abbr": "CRY",
+        "name": "C Palace",
+        "score": "0",
+        "homeAway": "home",
+        "winner": false,
+        "linescores": []
+      },
+      "away": {
+        "id": "349",
+        "abbr": "BOU",
+        "name": "Bournemouth",
+        "score": "0",
+        "homeAway": "away",
+        "winner": false,
+        "linescores": []
+      },
+      "highlights": [],
+      "glassesLine1": "EPL · CRY vs BOU",
+      "glassesLine2": "Tmr 03:30",
+      "detailLines": [
+        "EPL · CRY vs BOU",
+        "Status: Tmr 03:30",
+        "CRY: C Palace",
+        "BOU: Bournemouth"
+      ]
+    },
+    {
+      "id": "soccer:401879191",
+      "sport": "soccer",
+      "leagueTag": "EPL",
+      "leagueSlug": "eng.1",
+      "state": "pre",
+      "startTime": "2026-12-30T19:30:00Z",
+      "statusShort": "Tmr 03:30",
+      "statusDetail": "Tmr 03:30",
+      "isFollowed": true,
+      "followedCount": 1,
+      "home": {
+        "id": "370",
+        "abbr": "FUL",
+        "name": "Fulham",
+        "score": "0",
+        "homeAway": "home",
+        "winner": false,
+        "linescores": []
+      },
+      "away": {
+        "id": "359",
+        "abbr": "ARS",
+        "name": "Arsenal",
+        "score": "0",
+        "homeAway": "away",
+        "winner": false,
+        "linescores": []
+      },
+      "highlights": [],
+      "glassesLine1": "EPL · FUL vs ARS",
+      "glassesLine2": "Tmr 03:30",
+      "detailLines": [
+        "EPL · FUL vs ARS",
+        "Status: Tmr 03:30",
+        "FUL: Fulham",
+        "ARS: Arsenal"
+      ]
+    },
+    {
+      "id": "soccer:401879188",
+      "sport": "soccer",
+      "leagueTag": "EPL",
+      "leagueSlug": "eng.1",
+      "state": "pre",
+      "startTime": "2026-12-30T19:30:00Z",
+      "statusShort": "Tmr 03:30",
+      "statusDetail": "Tmr 03:30",
+      "isFollowed": true,
+      "followedCount": 1,
+      "home": {
+        "id": "360",
+        "abbr": "MAN",
+        "name": "Man Utd",
+        "score": "0",
+        "homeAway": "home",
+        "winner": false,
+        "linescores": []
+      },
+      "away": {
+        "id": "366",
+        "abbr": "SUN",
+        "name": "Sunderland",
+        "score": "0",
+        "homeAway": "away",
+        "winner": false,
+        "linescores": []
+      },
+      "highlights": [],
+      "glassesLine1": "EPL · MAN vs SUN",
+      "glassesLine2": "Tmr 03:30",
+      "detailLines": [
+        "EPL · MAN vs SUN",
+        "Status: Tmr 03:30",
+        "MAN: Man Utd",
+        "SUN: Sunderland"
+      ]
+    },
+    {
+      "id": "soccer:401879189",
+      "sport": "soccer",
+      "leagueTag": "EPL",
+      "leagueSlug": "eng.1",
+      "state": "pre",
+      "startTime": "2026-12-30T20:15:00Z",
+      "statusShort": "Tmr 04:15",
+      "statusDetail": "Tmr 04:15",
+      "isFollowed": true,
+      "followedCount": 1,
+      "home": {
+        "id": "373",
+        "abbr": "IPS",
+        "name": "Ipswich",
+        "score": "0",
+        "homeAway": "home",
+        "winner": false,
+        "linescores": []
+      },
+      "away": {
+        "id": "363",
+        "abbr": "CHE",
+        "name": "Chelsea",
+        "score": "0",
+        "homeAway": "away",
+        "winner": false,
+        "linescores": []
+      },
+      "highlights": [],
+      "glassesLine1": "EPL · IPS vs CHE",
+      "glassesLine2": "Tmr 04:15",
+      "detailLines": [
+        "EPL · IPS vs CHE",
+        "Status: Tmr 04:15",
+        "IPS: Ipswich",
+        "CHE: Chelsea"
+      ]
+    },
+    {
+      "id": "nba:401910222",
+      "sport": "nba",
+      "leagueTag": "NBA",
+      "leagueSlug": "nba",
+      "state": "pre",
+      "startTime": "2026-12-31T01:00:00Z",
+      "statusShort": "Tmr 09:00",
+      "statusDetail": "Tmr 09:00",
+      "isFollowed": true,
+      "followedCount": 1,
+      "home": {
+        "id": "4",
+        "abbr": "CHI",
+        "name": "Bulls",
+        "score": "",
+        "homeAway": "home",
+        "winner": false,
+        "linescores": []
+      },
+      "away": {
+        "id": "2",
+        "abbr": "BOS",
+        "name": "Celtics",
+        "score": "",
+        "homeAway": "away",
+        "winner": false,
+        "linescores": []
+      },
+      "highlights": [],
+      "glassesLine1": "NBA · BOS @ CHI",
+      "glassesLine2": "Tmr 09:00",
+      "detailLines": [
+        "NBA · BOS @ CHI",
+        "Status: Tmr 09:00",
+        "BOS: Celtics",
+        "CHI: Bulls"
+      ]
+    },
+    {
+      "id": "nba:401910215",
+      "sport": "nba",
+      "leagueTag": "NBA",
+      "leagueSlug": "nba",
+      "state": "post",
+      "startTime": "2026-12-30T01:00:00Z",
+      "statusShort": "FINAL",
+      "statusDetail": "FINAL 12/30",
+      "isFollowed": true,
+      "followedCount": 1,
+      "home": {
+        "id": "29",
+        "abbr": "MEM",
+        "name": "Grizzlies",
+        "score": "104",
+        "homeAway": "home",
+        "winner": false,
+        "linescores": []
+      },
+      "away": {
+        "id": "24",
+        "abbr": "SAS",
+        "name": "Spurs",
+        "score": "123",
+        "homeAway": "away",
+        "winner": true,
+        "linescores": []
+      },
+      "highlights": [],
+      "glassesLine1": "NBA · SAS 123-104 MEM",
+      "glassesLine2": "FINAL 12/30",
+      "detailLines": [
+        "NBA · SAS 123-104 MEM",
+        "Status: FINAL 12/30",
+        "SAS: Spurs",
+        "MEM: Grizzlies"
+      ]
+    },
+    {
+      "id": "nba:401910226",
+      "sport": "nba",
+      "leagueTag": "NBA",
+      "leagueSlug": "nba",
+      "state": "pre",
+      "startTime": "2026-12-31T18:00:00Z",
+      "statusShort": "01/01 02:00",
+      "statusDetail": "01/01 02:00",
+      "isFollowed": true,
+      "followedCount": 1,
+      "home": {
+        "id": "30",
+        "abbr": "CHA",
+        "name": "Hornets",
+        "score": "",
+        "homeAway": "home",
+        "winner": false,
+        "linescores": []
+      },
+      "away": {
+        "id": "24",
+        "abbr": "SAS",
+        "name": "Spurs",
+        "score": "",
+        "homeAway": "away",
+        "winner": false,
+        "linescores": []
+      },
+      "highlights": [],
+      "glassesLine1": "NBA · SAS @ CHA",
+      "glassesLine2": "01/01 02:00",
+      "detailLines": [
+        "NBA · SAS @ CHA",
+        "Status: 01/01 02:00",
+        "SAS: Spurs",
+        "CHA: Hornets"
+      ]
+    },
+    {
+      "id": "nfl:401873156",
+      "sport": "nfl",
+      "leagueTag": "NFL",
+      "leagueSlug": "nfl",
+      "state": "pre",
+      "startTime": "2027-01-01T01:15:00Z",
+      "statusShort": "01/01 09:15",
+      "statusDetail": "01/01 09:15",
+      "isFollowed": true,
+      "followedCount": 1,
+      "home": {
+        "id": "4",
+        "abbr": "CIN",
+        "name": "Bengals",
+        "score": "0",
+        "homeAway": "home",
+        "winner": false,
+        "linescores": []
+      },
+      "away": {
+        "id": "33",
+        "abbr": "BAL",
+        "name": "Ravens",
+        "score": "0",
+        "homeAway": "away",
+        "winner": false,
+        "linescores": []
+      },
+      "highlights": [],
+      "glassesLine1": "NFL · BAL @ CIN",
+      "glassesLine2": "01/01 09:15",
+      "detailLines": [
+        "NFL · BAL @ CIN",
+        "Status: 01/01 09:15",
+        "BAL: Ravens",
+        "CIN: Bengals"
+      ]
+    },
+    {
+      "id": "soccer:401882754",
+      "sport": "soccer",
+      "leagueTag": "LAL",
+      "leagueSlug": "esp.1",
+      "state": "pre",
+      "startTime": "2027-01-02T20:00:00Z",
+      "statusShort": "01/03 04:00",
+      "statusDetail": "01/03 04:00",
+      "isFollowed": true,
+      "followedCount": 1,
+      "home": {
+        "id": "88",
+        "abbr": "ESP",
+        "name": "Espanyol",
+        "score": "",
+        "homeAway": "home",
+        "winner": false,
+        "linescores": []
+      },
+      "away": {
+        "id": "83",
+        "abbr": "BAR",
+        "name": "Barcelona",
+        "score": "",
+        "homeAway": "away",
+        "winner": false,
+        "linescores": []
+      },
+      "highlights": [],
+      "glassesLine1": "LAL · ESP vs BAR",
+      "glassesLine2": "01/03 04:00",
+      "detailLines": [
+        "LAL · ESP vs BAR",
+        "Status: 01/03 04:00",
+        "ESP: Espanyol",
+        "BAR: Barcelona"
+      ]
+    },
+    {
+      "id": "nfl:401873160",
+      "sport": "nfl",
+      "leagueTag": "NFL",
+      "leagueSlug": "nfl",
+      "state": "pre",
+      "startTime": "2027-01-02T21:30:00Z",
+      "statusShort": "01/03 05:30",
+      "statusDetail": "01/03 05:30",
+      "isFollowed": true,
+      "followedCount": 1,
+      "home": {
+        "id": "30",
+        "abbr": "JAX",
+        "name": "Jaguars",
+        "score": "0",
+        "homeAway": "home",
+        "winner": false,
+        "linescores": []
+      },
+      "away": {
+        "id": "28",
+        "abbr": "WAS",
+        "name": "Commanders",
+        "score": "0",
+        "homeAway": "away",
+        "winner": false,
+        "linescores": []
+      },
+      "highlights": [],
+      "glassesLine1": "NFL · WAS @ JAX",
+      "glassesLine2": "01/03 05:30",
+      "detailLines": [
+        "NFL · WAS @ JAX",
+        "Status: 01/03 05:30",
+        "WAS: Commanders",
+        "JAX: Jaguars"
+      ]
+    },
+    {
+      "id": "nfl:401873167",
+      "sport": "nfl",
+      "leagueTag": "NFL",
+      "leagueSlug": "nfl",
+      "state": "pre",
+      "startTime": "2027-01-03T18:00:00Z",
+      "statusShort": "01/04 02:00",
+      "statusDetail": "01/04 02:00",
+      "isFollowed": true,
+      "followedCount": 1,
+      "home": {
+        "id": "29",
+        "abbr": "CAR",
+        "name": "Panthers",
+        "score": "0",
+        "homeAway": "home",
+        "winner": false,
+        "linescores": []
+      },
+      "away": {
+        "id": "26",
+        "abbr": "SEA",
+        "name": "Seahawks",
+        "score": "0",
+        "homeAway": "away",
+        "winner": false,
+        "linescores": []
+      },
+      "highlights": [],
+      "glassesLine1": "NFL · SEA @ CAR",
+      "glassesLine2": "01/04 02:00",
+      "detailLines": [
+        "NFL · SEA @ CAR",
+        "Status: 01/04 02:00",
+        "SEA: Seahawks",
+        "CAR: Panthers"
+      ]
+    },
+    {
+      "id": "nfl:401873170",
+      "sport": "nfl",
+      "leagueTag": "NFL",
+      "leagueSlug": "nfl",
+      "state": "pre",
+      "startTime": "2027-01-03T21:25:00Z",
+      "statusShort": "01/04 05:25",
+      "statusDetail": "01/04 05:25",
+      "isFollowed": true,
+      "followedCount": 1,
+      "home": {
+        "id": "25",
+        "abbr": "SF",
+        "name": "49ers",
+        "score": "0",
+        "homeAway": "home",
+        "winner": false,
+        "linescores": []
+      },
+      "away": {
+        "id": "21",
+        "abbr": "PHI",
+        "name": "Eagles",
+        "score": "0",
+        "homeAway": "away",
+        "winner": false,
+        "linescores": []
+      },
+      "highlights": [],
+      "glassesLine1": "NFL · PHI @ SF",
+      "glassesLine2": "01/04 05:25",
+      "detailLines": [
+        "NFL · PHI @ SF",
+        "Status: 01/04 05:25",
+        "PHI: Eagles",
+        "SF: 49ers"
+      ]
+    },
+    {
+      "id": "soccer:401884691",
+      "sport": "soccer",
+      "leagueTag": "BUN",
+      "leagueSlug": "ger.1",
+      "state": "pre",
+      "startTime": "2027-01-08T19:30:00Z",
+      "statusShort": "01/09 03:30",
+      "statusDetail": "01/09 03:30",
+      "isFollowed": true,
+      "followedCount": 1,
+      "home": {
+        "id": "124",
+        "abbr": "BVB",
+        "name": "Dortmund",
+        "score": "",
+        "homeAway": "home",
+        "winner": false,
+        "linescores": []
+      },
+      "away": {
+        "id": "2950",
+        "abbr": "M05",
+        "name": "Mainz",
+        "score": "",
+        "homeAway": "away",
+        "winner": false,
+        "linescores": []
+      },
+      "highlights": [],
+      "glassesLine1": "BUN · BVB vs M05",
+      "glassesLine2": "01/09 03:30",
+      "detailLines": [
+        "BUN · BVB vs M05",
+        "Status: 01/09 03:30",
+        "BVB: Dortmund",
+        "M05: Mainz"
+      ]
+    },
+    {
+      "id": "f1:600057451:RACE",
+      "sport": "f1",
+      "leagueTag": "F1",
+      "leagueSlug": "f1",
+      "state": "post",
+      "startTime": "2026-12-06T13:00:00Z",
+      "statusShort": "RACE FT",
+      "statusDetail": "RACE Final",
+      "isFollowed": true,
+      "followedCount": 1,
+      "highlights": [
+        "1.VER",
+        "2.PIA",
+        "3.ANT",
+        "4.RUS",
+        "5.NOR"
+      ],
+      "f1": {
+        "gpName": "Etihad Airways Abu Dhabi Grand Prix",
+        "gpShort": "ABU GP",
+        "sessionCode": "RACE",
+        "laps": 58,
+        "drivers": [
+          {
+            "pos": 1,
+            "code": "VER",
+            "name": "M. Verstappen"
+          },
+          {
+            "pos": 2,
+            "code": "PIA",
+            "name": "O. Piastri"
+          },
+          {
+            "pos": 3,
+            "code": "ANT",
+            "name": "K. Antonelli"
+          },
+          {
+            "pos": 4,
+            "code": "RUS",
+            "name": "G. Russell"
+          },
+          {
+            "pos": 5,
+            "code": "NOR",
+            "name": "L. Norris"
+          },
+          {
+            "pos": 6,
+            "code": "HAM",
+            "name": "L. Hamilton"
+          },
+          {
+            "pos": 7,
+            "code": "LEC",
+            "name": "C. Leclerc"
+          },
+          {
+            "pos": 8,
+            "code": "HAD",
+            "name": "I. Hadjar"
+          },
+          {
+            "pos": 9,
+            "code": "GAS",
+            "name": "P. Gasly"
+          },
+          {
+            "pos": 10,
+            "code": "BEA",
+            "name": "O. Bearman"
+          },
+          {
+            "pos": 11,
+            "code": "COL",
+            "name": "F. Colapinto"
+          },
+          {
+            "pos": 12,
+            "code": "HLK",
+            "name": "N. Hülkenberg"
+          },
+          {
+            "pos": 13,
+            "code": "LAW",
+            "name": "L. Lawson"
+          },
+          {
+            "pos": 14,
+            "code": "SAI",
+            "name": "C. Sainz"
+          },
+          {
+            "pos": 15,
+            "code": "CMA",
+            "name": "R. Câmara"
+          },
+          {
+            "pos": 16,
+            "code": "ALO",
+            "name": "F. Alonso"
+          },
+          {
+            "pos": 17,
+            "code": "ALB",
+            "name": "A. Albon"
+          },
+          {
+            "pos": 18,
+            "code": "STR",
+            "name": "L. Stroll"
+          },
+          {
+            "pos": 19,
+            "code": "PRE",
+            "name": "S. Pérez"
+          },
+          {
+            "pos": 20,
+            "code": "BOR",
+            "name": "G. Bortoleto"
+          },
+          {
+            "pos": 21,
+            "code": "BOT",
+            "name": "V. Bottas"
+          },
+          {
+            "pos": 22,
+            "code": "LIN",
+            "name": "A. Lindblad"
+          }
+        ]
+      },
+      "glassesLine1": "F1 ABU GP · RACE FT",
+      "glassesLine2": "1.VER  2.PIA  3.ANT  4.RUS  5.NOR",
+      "detailLines": [
+        "F1 · Etihad Airways Abu Dhabi Grand Prix",
+        "Session: RACE (58L)",
+        "--- Classification ---",
+        "P 1 VER M. Verstappen",
+        "P 2 PIA O. Piastri",
+        "P 3 ANT K. Antonelli",
+        "P 4 RUS G. Russell",
+        "P 5 NOR L. Norris",
+        "P 6 HAM L. Hamilton",
+        "P 7 LEC C. Leclerc",
+        "P 8 HAD I. Hadjar",
+        "P 9 GAS P. Gasly",
+        "P10 BEA O. Bearman",
+        "P11 COL F. Colapinto",
+        "P12 HLK N. Hülkenberg"
+      ]
+    },
+    {
+      "id": "mlb:401917887",
+      "sport": "mlb",
+      "leagueTag": "MLB",
+      "leagueSlug": "mlb",
+      "state": "pre",
+      "startTime": "2027-02-19T20:05:00Z",
+      "statusShort": "02/20 04:05",
+      "statusDetail": "02/20 04:05",
+      "isFollowed": true,
+      "followedCount": 1,
+      "home": {
+        "id": "19",
+        "abbr": "LAD",
+        "name": "Dodgers",
+        "score": "0",
+        "homeAway": "home",
+        "winner": false,
+        "linescores": []
+      },
+      "away": {
+        "id": "4",
+        "abbr": "CHW",
+        "name": "White Sox",
+        "score": "0",
+        "homeAway": "away",
+        "winner": false,
+        "linescores": []
+      },
+      "highlights": [],
+      "glassesLine1": "MLB · CHW @ LAD",
+      "glassesLine2": "02/20 04:05",
+      "detailLines": [
+        "MLB · CHW @ LAD",
+        "Status: 02/20 04:05",
+        "CHW: White Sox",
+        "LAD: Dodgers"
+      ]
+    },
+    {
+      "id": "mlb:401916423",
+      "sport": "mlb",
+      "leagueTag": "MLB",
+      "leagueSlug": "mlb",
+      "state": "pre",
+      "startTime": "2027-02-20T05:00:00Z",
+      "statusShort": "02/20 13:00",
+      "statusDetail": "02/20 13:00",
+      "isFollowed": true,
+      "followedCount": 1,
+      "home": {
+        "id": "30",
+        "abbr": "TB",
+        "name": "Rays",
+        "score": "",
+        "homeAway": "home",
+        "winner": false,
+        "linescores": []
+      },
+      "away": {
+        "id": "2",
+        "abbr": "BOS",
+        "name": "Red Sox",
+        "score": "",
+        "homeAway": "away",
+        "winner": false,
+        "linescores": []
+      },
+      "highlights": [],
+      "glassesLine1": "MLB · BOS @ TB",
+      "glassesLine2": "02/20 13:00",
+      "detailLines": [
+        "MLB · BOS @ TB",
+        "Status: 02/20 13:00",
+        "BOS: Red Sox",
+        "TB: Rays"
+      ]
+    }
+  ],
+  "scheduler": {
+    "nba": {
+      "sport": "nba",
+      "mode": "SLEEP",
+      "ttlSeconds": 21600,
+      "liveCount": 0,
+      "nextKickoff": "2026-12-31T01:00:00Z",
+      "lastScheduleSyncAt": "2026-12-30T12:44:51.284713Z",
+      "upstreamCallsToday": 3
+    },
+    "soccer": {
+      "sport": "soccer",
+      "mode": "SLEEP",
+      "ttlSeconds": 21600,
+      "liveCount": 0,
+      "nextKickoff": "2026-12-30T19:30:00Z",
+      "lastScheduleSyncAt": "2026-12-30T12:44:51.284713Z",
+      "upstreamCallsToday": 7
+    },
+    "nfl": {
+      "sport": "nfl",
+      "mode": "SLEEP",
+      "ttlSeconds": 21600,
+      "liveCount": 0,
+      "nextKickoff": "2027-01-01T01:15:00Z",
+      "lastScheduleSyncAt": "2026-12-30T12:44:51.284713Z",
+      "upstreamCallsToday": 5
+    },
+    "mlb": {
+      "sport": "mlb",
+      "mode": "OFFSEASON",
+      "ttlSeconds": 43200,
+      "liveCount": 0,
+      "nextKickoff": "2027-02-19T20:05:00Z",
+      "lastScheduleSyncAt": "2026-12-30T12:44:51.284713Z",
+      "upstreamCallsToday": 3
+    },
+    "f1": {
+      "sport": "f1",
+      "mode": "SLEEP",
+      "ttlSeconds": 21600,
+      "liveCount": 0,
+      "nextKickoff": null,
+      "lastScheduleSyncAt": "2026-12-30T12:44:51.284713Z",
+      "upstreamCallsToday": 1
+    }
+  },
+  "watchlist": {
+    "teams": [
+      {
+        "id": "2",
+        "sport": "nba",
+        "abbr": "BOS",
+        "name": "Boston Celtics",
+        "leagueSlug": "nba",
+        "enabled": true
+      },
+      {
+        "id": "24",
+        "sport": "nba",
+        "abbr": "SAS",
+        "name": "San Antonio Spurs",
+        "leagueSlug": "nba",
+        "enabled": true
+      },
+      {
+        "id": "124",
+        "sport": "soccer",
+        "abbr": "BVB",
+        "name": "Borussia Dortmund",
+        "leagueSlug": "ger.1",
+        "enabled": true
+      },
+      {
+        "id": "359",
+        "sport": "soccer",
+        "abbr": "ARS",
+        "name": "Arsenal",
+        "leagueSlug": "eng.1",
+        "enabled": true
+      },
+      {
+        "id": "363",
+        "sport": "soccer",
+        "abbr": "CHE",
+        "name": "Chelsea",
+        "leagueSlug": "eng.1",
+        "enabled": true
+      },
+      {
+        "id": "349",
+        "sport": "soccer",
+        "abbr": "BOU",
+        "name": "AFC Bournemouth",
+        "leagueSlug": "eng.1",
+        "enabled": true
+      },
+      {
+        "id": "366",
+        "sport": "soccer",
+        "abbr": "SUN",
+        "name": "Sunderland",
+        "leagueSlug": "eng.1",
+        "enabled": true
+      },
+      {
+        "id": "83",
+        "sport": "soccer",
+        "abbr": "BAR",
+        "name": "Barcelona",
+        "leagueSlug": "esp.1",
+        "enabled": true
+      },
+      {
+        "id": "33",
+        "sport": "nfl",
+        "abbr": "BAL",
+        "name": "Baltimore Ravens",
+        "leagueSlug": "nfl",
+        "enabled": true
+      },
+      {
+        "id": "26",
+        "sport": "nfl",
+        "abbr": "SEA",
+        "name": "Seattle Seahawks",
+        "leagueSlug": "nfl",
+        "enabled": true
+      },
+      {
+        "id": "25",
+        "sport": "nfl",
+        "abbr": "SF",
+        "name": "San Francisco 49ers",
+        "leagueSlug": "nfl",
+        "enabled": true
+      },
+      {
+        "id": "28",
+        "sport": "nfl",
+        "abbr": "WAS",
+        "name": "Washington Commanders",
+        "leagueSlug": "nfl",
+        "enabled": true
+      },
+      {
+        "id": "2",
+        "sport": "mlb",
+        "abbr": "BOS",
+        "name": "Boston Red Sox",
+        "leagueSlug": "mlb",
+        "enabled": true
+      },
+      {
+        "id": "19",
+        "sport": "mlb",
+        "abbr": "LAD",
+        "name": "Los Angeles Dodgers",
+        "leagueSlug": "mlb",
+        "enabled": true
+      }
+    ],
+    "f1Enabled": true,
+    "tzOffsetMinutes": 480
+  }
+}

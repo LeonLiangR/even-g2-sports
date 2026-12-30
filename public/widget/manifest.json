@@ -1,0 +1,51 @@
+{
+  "layout": "layout.json",
+  "icon": "icon.png",
+  "config": {},
+  "interval": {
+    "seconds": 60
+  },
+  "data": {
+    "interval": 60,
+    "endpoint": "https://even-g2-sports.YOUR_SUBDOMAIN.workers.dev/feed",
+    "request": {
+      "method": "GET",
+      "url": "https://even-g2-sports.YOUR_SUBDOMAIN.workers.dev/feed"
+    },
+    "responseMap": {
+      "card1": "$.widget.card1",
+      "card2": "$.widget.card2",
+      "card3": "$.widget.card3",
+      "card4": "$.widget.card4",
+      "exp1": "$.widget.exp1",
+      "exp2": "$.widget.exp2",
+      "exp3": "$.widget.exp3",
+      "exp4": "$.widget.exp4"
+    }
+  },
+  "defaultData": {
+    "config": {},
+    "response": {
+      "widget": {
+        "card1": "BOS vs SAS\nNBA · Syncing...",
+        "card2": "ARS vs CHE\nEPL · Syncing...",
+        "card3": "BAL @ SF\nNFL · Syncing...",
+        "card4": "F1 · RACE\n1.VER 2.NOR 3.LEC",
+        "exp1": "[NBA] BOS vs SAS · Syncing live feed\nBoston Celtics @ San Antonio Spurs",
+        "exp2": "[EPL] ARS vs CHE · Syncing live feed\nArsenal vs Chelsea",
+        "exp3": "[NFL] BAL @ SF · Syncing live feed\nBaltimore Ravens @ San Francisco 49ers",
+        "exp4": "[F1] Formula 1 · Syncing standings\n1.VER  2.NOR  3.LEC  4.PIA  5.HAM"
+      }
+    }
+  },
+  "bindings": {
+    "card_1": { "from": "data.card1" },
+    "card_2": { "from": "data.card2" },
+    "card_3": { "from": "data.card3" },
+    "card_4": { "from": "data.card4" },
+    "exp_1": { "from": "data.exp1" },
+    "exp_2": { "from": "data.exp2" },
+    "exp_3": { "from": "data.exp3" },
+    "exp_4": { "from": "data.exp4" }
+  }
+}

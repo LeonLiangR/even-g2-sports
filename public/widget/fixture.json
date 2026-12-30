@@ -1,0 +1,15 @@
+{
+  "config": {},
+  "response": {
+    "widget": {
+      "card1": "BOS 114-108 SAS\nNBA · LIVE Q4 02:18",
+      "card2": "ARS 2-1 CHE\nEPL · LIVE 78'",
+      "card3": "BAL 24-20 SF\nNFL · FINAL 12/29",
+      "card4": "F1 ABU GP · RACE FT\n1.VER 2.PIA 3.ANT",
+      "exp1": "[NBA] BOS 114-108 SAS · LIVE Q4 02:18\nQ 28-24/30-29/26-28/30-27 | Tatum 31p",
+      "exp2": "[EPL] ARS 2-1 CHE · LIVE 78'\nSaka 23', Palmer 51', Havertz 74'",
+      "exp3": "[NFL] BAL 24-20 SF · FINAL 12/29\nQ 7-3/10-7/7-7/0-3 | Jackson 284 YDS",
+      "exp4": "[F1] ABU GP · RACE FINAL (58L)\n1.VER  2.PIA  3.ANT  4.NOR  5.LEC"
+    }
+  }
+}

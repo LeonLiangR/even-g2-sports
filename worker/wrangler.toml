@@ -1,0 +1,13 @@
+name = "even-g2-sports"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+
+[vars]
+# Default timezone offset in minutes (480 = UTC+8 Beijing time)
+DEFAULT_TZ_OFFSET = "480"
+
+# Optional: uncomment after running `npx wrangler kv namespace create SPORTS_KV`
+# to persist your phone-edited watchlist and durable schedule cache across isolates.
+# [[kv_namespaces]]
+# binding = "SPORTS_KV"
+# id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"

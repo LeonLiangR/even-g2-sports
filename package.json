@@ -1,0 +1,29 @@
+{
+  "name": "even-g2-sports",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5174 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4174",
+    "worker:dev": "wrangler dev --config worker/wrangler.toml --port 8787",
+    "worker:deploy": "wrangler deploy --config worker/wrangler.toml",
+    "worker:check": "tsc -p worker/tsconfig.json --noEmit",
+    "fetch-fallback": "python3 scripts/fetch_fallback.py",
+    "gen-icon": "python3 scripts/generate_icon.py",
+    "validate": "python3 scripts/validate_widget.py",
+    "pack": "evenhub pack app.json dist --sdk-ver 0.0.16 -o live-scores.ehpk"
+  },
+  "dependencies": {
+    "@evenrealities/even_hub_sdk": "^0.0.16",
+    "@evenrealities/pretext": "^0.1.4"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250409.0",
+    "@evenrealities/evenhub-cli": "^0.3.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.2.0",
+    "wrangler": "^4.12.0"
+  }
+}

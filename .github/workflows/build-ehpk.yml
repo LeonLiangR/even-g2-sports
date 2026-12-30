@@ -1,0 +1,77 @@
+name: Build Even G2 Package (.ehpk)
+
+on:
+  workflow_dispatch:
+    inputs:
+      worker_url:
+        description: 'Override Cloudflare Worker URL (e.g. https://even-g2-sports.xxx.workers.dev)'
+        type: string
+        required: false
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'shared/**'
+      - 'public/**'
+      - 'app.json'
+      - 'package.json'
+      - 'index.html'
+      - 'scripts/**'
+      - '.github/workflows/build-ehpk.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-ehpk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Configure Worker URL (if provided)
+        env:
+          WORKER_URL: ${{ inputs.worker_url || vars.WORKER_URL || '' }}
+        run: |
+          if [ -n "$WORKER_URL" ]; then
+            python3 scripts/configure_worker.py "$WORKER_URL"
+          else
+            echo "INFO: WORKER_URL not set yet; using placeholder in app.json/manifest.json (plugin still works via ESPN Direct)."
+          fi
+
+      - name: Generate icon & fresh ESPN fallback snapshot
+        run: |
+          python3 scripts/generate_icon.py
+          python3 scripts/fetch_fallback.py
+
+      - name: Validate Even Hub widget & manifest rules
+        run: python3 scripts/validate_widget.py
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Type-check Worker and build Frontend bundle
+        run: |
+          npm run worker:check
+          npm run build
+
+      - name: Pack .ehpk
+        run: npm run pack
+
+      - name: Upload .ehpk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-scores-ehpk
+          path: |
+            live-scores.ehpk
+            icon.png
