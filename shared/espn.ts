@@ -1,32 +1,31 @@
 import { normalizeSessionCode, toF1DriverCode, toShortGpName } from './f1-codes'
 import type { F1DriverEntry, FollowedTeam, MatchItem, MatchState, SportKey, TeamSide } from './types'
-import { normalizeAbbr } from './watchlist'
+import { resolveTeamZhName, SOCCER_LEAGUE_ZH } from './zh-names'
 
 export const ESPN_BASE = 'https://site.api.espn.com/apis/site/v2/sports'
 
-const SOCCER_LEAGUE_TAGS: Record<string, string> = {
-  'eng.1': 'EPL',
-  'eng.2': 'CHA',
-  'eng.fa': 'FAC',
-  'eng.league_cup': 'EFL',
-  'eng.charity': 'CS',
-  'ger.1': 'BUN',
-  'ger.2': 'BL2',
-  'ger.dfb_pokal': 'DFB',
-  'ger.super_cup': 'GSUP',
-  'esp.1': 'LAL',
-  'esp.copa_del_rey': 'CDR',
-  'esp.super_cup': 'ESUP',
-  'ita.1': 'SER',
-  'fra.1': 'L1',
-  'uefa.champions': 'UCL',
-  'uefa.europa': 'UEL',
-  'uefa.europa.conf': 'UECL',
-  'uefa.super_cup': 'USC',
-  'club.friendly': 'FRD',
-  'fifa.cwc': 'CWC',
-  'fifa.world': 'WC',
-}
+const SOCCER_SLUG_PATTERNS: Array<[RegExp, string, string]> = [
+  [/premier-league|eng\.1/i, '英超', 'eng.1'],
+  [/championship|eng\.2/i, '英冠', 'eng.2'],
+  [/fa-cup|eng\.fa/i, '足总杯', 'eng.fa'],
+  [/carabao|league-cup|efl-cup|eng\.league_cup/i, '联赛杯', 'eng.league_cup'],
+  [/community-shield|eng\.charity/i, '社区盾', 'eng.charity'],
+  [/2-bundesliga|ger\.2/i, '德乙', 'ger.2'],
+  [/bundesliga|ger\.1/i, '德甲', 'ger.1'],
+  [/dfb-pokal|ger\.dfb_pokal/i, '德国杯', 'ger.dfb_pokal'],
+  [/laliga|la-liga|primera-division|esp\.1/i, '西甲', 'esp.1'],
+  [/copa-del-rey|esp\.copa_del_rey/i, '国王杯', 'esp.copa_del_rey'],
+  [/supercopa|esp\.super_cup/i, '西超杯', 'esp.super_cup'],
+  [/serie-a|ita\.1/i, '意甲', 'ita.1'],
+  [/ligue-1|fra\.1/i, '法甲', 'fra.1'],
+  [/champions-league|uefa\.champions/i, '欧冠', 'uefa.champions'],
+  [/conference-league|uefa\.europa\.conf/i, '欧协联', 'uefa.europa.conf'],
+  [/europa-league|uefa\.europa/i, '欧联', 'uefa.europa'],
+  [/uefa-super-cup|uefa\.super_cup/i, '欧超杯', 'uefa.super_cup'],
+  [/club-world-cup|fifa\.cwc/i, '世俱杯', 'fifa.cwc'],
+  [/world-cup|fifa\.world/i, '世界杯', 'fifa.world'],
+  [/friendly|club\.friendly/i, '友谊赛', 'club.friendly'],
+]
 
 export function getScoreboardUrl(sport: SportKey): string {
   switch (sport) {
@@ -74,34 +73,12 @@ export function getSummaryUrl(sport: SportKey, leagueSlug: string, eventId: stri
   }
 }
 
-const SOCCER_SLUG_PATTERNS: Array<[RegExp, string, string]> = [
-  [/premier-league|eng\.1/i, 'EPL', 'eng.1'],
-  [/championship|eng\.2/i, 'CHA', 'eng.2'],
-  [/fa-cup|eng\.fa/i, 'FAC', 'eng.fa'],
-  [/carabao|league-cup|efl-cup|eng\.league_cup/i, 'EFL', 'eng.league_cup'],
-  [/community-shield|eng\.charity/i, 'CS', 'eng.charity'],
-  [/2-bundesliga|ger\.2/i, 'BL2', 'ger.2'],
-  [/bundesliga|ger\.1/i, 'BUN', 'ger.1'],
-  [/dfb-pokal|ger\.dfb_pokal/i, 'DFB', 'ger.dfb_pokal'],
-  [/laliga|la-liga|primera-division|esp\.1/i, 'LAL', 'esp.1'],
-  [/copa-del-rey|esp\.copa_del_rey/i, 'CDR', 'esp.copa_del_rey'],
-  [/supercopa|esp\.super_cup/i, 'SUP', 'esp.super_cup'],
-  [/serie-a|ita\.1/i, 'SER', 'ita.1'],
-  [/ligue-1|fra\.1/i, 'L1', 'fra.1'],
-  [/champions-league|uefa\.champions/i, 'UCL', 'uefa.champions'],
-  [/conference-league|uefa\.europa\.conf/i, 'UECL', 'uefa.europa.conf'],
-  [/europa-league|uefa\.europa/i, 'UEL', 'uefa.europa'],
-  [/uefa-super-cup|uefa\.super_cup/i, 'USC', 'uefa.super_cup'],
-  [/club-world-cup|fifa\.cwc/i, 'CWC', 'fifa.cwc'],
-  [/friendly|club\.friendly/i, 'FRD', 'club.friendly'],
-]
-
 export function resolveSoccerLeague(rawSlug?: string, fallbackSlug?: string): { tag: string; slug: string } {
   const candidates = [rawSlug, fallbackSlug].filter((s): s is string => Boolean(s && s.trim()))
   for (const c of candidates) {
     const low = c.toLowerCase()
-    if (SOCCER_LEAGUE_TAGS[low]) {
-      return { tag: SOCCER_LEAGUE_TAGS[low], slug: low }
+    if (SOCCER_LEAGUE_ZH[low]) {
+      return { tag: SOCCER_LEAGUE_ZH[low], slug: low }
     }
     for (const [pattern, tag, canonicalSlug] of SOCCER_SLUG_PATTERNS) {
       if (pattern.test(c)) {
@@ -109,18 +86,15 @@ export function resolveSoccerLeague(rawSlug?: string, fallbackSlug?: string): { 
       }
     }
   }
-  return { tag: 'SOC', slug: fallbackSlug || 'eng.1' }
+  return { tag: '足球', slug: fallbackSlug || 'eng.1' }
 }
 
-export function toLeagueTag(sport: SportKey, leagueSlug?: string, leagueAbbr?: string): string {
+export function toLeagueTag(sport: SportKey, leagueSlug?: string): string {
   if (sport === 'nba') return 'NBA'
   if (sport === 'nfl') return 'NFL'
   if (sport === 'mlb') return 'MLB'
   if (sport === 'f1') return 'F1'
-  const resolved = resolveSoccerLeague(leagueSlug)
-  if (resolved.tag !== 'SOC') return resolved.tag
-  if (leagueAbbr && leagueAbbr.length <= 5) return leagueAbbr.toUpperCase()
-  return 'SOC'
+  return resolveSoccerLeague(leagueSlug).tag
 }
 
 export function readScore(raw: unknown): string {
@@ -156,16 +130,16 @@ function toZonedParts(ms: number, tzOffsetMinutes: number) {
 
 export function formatShortTime(isoStr: string, tzOffsetMinutes: number, nowMs: number): string {
   const ms = Date.parse(isoStr)
-  if (!Number.isFinite(ms)) return 'TBD'
+  if (!Number.isFinite(ms)) return '待定'
   const t = toZonedParts(ms, tzOffsetMinutes)
   const n = toZonedParts(nowMs, tzOffsetMinutes)
   const hm = `${pad2(t.hour)}:${pad2(t.minute)}`
   if (t.year === n.year && t.month === n.month && t.day === n.day) {
-    return `Today ${hm}`
+    return `今天 ${hm}`
   }
   const tmr = toZonedParts(nowMs + 86_400_000, tzOffsetMinutes)
   if (t.year === tmr.year && t.month === tmr.month && t.day === tmr.day) {
-    return `Tmr ${hm}`
+    return `明天 ${hm}`
   }
   return `${pad2(t.month)}/${pad2(t.day)} ${hm}`
 }
@@ -204,6 +178,17 @@ function extractLinescores(comp: any): string[] {
     .filter(Boolean)
 }
 
+function translateMlbInning(raw: string, period: number): string {
+  const m = raw.match(/(Top|Bot|Mid|End)\s*(\d+)/i)
+  if (m) {
+    const phaseMap: Record<string, string> = { top: '上', bot: '下', mid: '中', end: '末' }
+    const phase = phaseMap[m[1].toLowerCase()] ?? ''
+    return `第${m[2]}局${phase}`
+  }
+  if (period > 0) return `第${period}局`
+  return '进行中'
+}
+
 function cleanLiveShortDetail(sport: SportKey, statusObj: any, fallbackTime: string, state: MatchState): string {
   const st = statusObj?.type ?? {}
   const rawShort = String(st.shortDetail ?? st.description ?? '').trim()
@@ -211,44 +196,43 @@ function cleanLiveShortDetail(sport: SportKey, statusObj: any, fallbackTime: str
   const period = typeof statusObj?.period === 'number' ? statusObj.period : 0
 
   if (state === 'pre') {
-    if (/postponed|ppd/i.test(rawShort)) return 'PPD'
-    if (/delayed/i.test(rawShort)) return 'DLY'
+    if (/postponed|ppd/i.test(rawShort)) return '延期'
+    if (/delayed/i.test(rawShort)) return '推迟'
+    if (/cancel/i.test(rawShort)) return '取消'
     return fallbackTime
   }
 
   if (state === 'post') {
-    if (/pen/i.test(rawShort)) return 'FT-P'
-    if (/aet/i.test(rawShort)) return 'AET'
-    if (/ot/i.test(rawShort)) return rawShort.replace(/Final\//i, 'F/').slice(0, 10)
-    if (sport === 'soccer') return 'FT'
-    return 'FINAL'
+    if (/pen/i.test(rawShort)) return '点球完赛'
+    if (/aet/i.test(rawShort)) return '加时完赛'
+    if (/ot/i.test(rawShort)) return '加时终场'
+    return sport === 'soccer' ? '完赛' : '终场'
   }
 
   // LIVE
   if (sport === 'soccer') {
-    if (/halftime|ht/i.test(rawShort)) return 'HT'
+    if (/halftime|ht/i.test(rawShort)) return '中场'
     if (displayClock) return displayClock.endsWith("'") ? displayClock : `${displayClock}'`
-    return rawShort.slice(0, 12) || 'LIVE'
+    return '进行中'
   }
   if (sport === 'nba' || sport === 'nfl') {
-    if (/halftime/i.test(rawShort)) return 'HALF'
-    if (/end of/i.test(rawShort)) return rawShort.replace(/End of /i, 'END ').slice(0, 12)
-    if (rawShort) {
-      return rawShort
-        .replace(/\s*-\s*/g, ' ')
-        .replace(/1st/i, 'Q1')
-        .replace(/2nd/i, 'Q2')
-        .replace(/3rd/i, 'Q3')
-        .replace(/4th/i, 'Q4')
-        .slice(0, 12)
+    if (/halftime/i.test(rawShort)) return '中场'
+    if (/end of/i.test(rawShort)) {
+      return period > 0 ? `第${period}节完` : '节间休息'
     }
-    if (period > 0) return `Q${period} ${displayClock}`.trim()
-    return 'LIVE'
+    if (period > 4) {
+      const ot = period - 4
+      return `加时${ot > 1 ? ot : ''} ${displayClock}`.trim()
+    }
+    if (period >= 1 && period <= 4) {
+      return `第${period}节 ${displayClock}`.trim()
+    }
+    return displayClock || '进行中'
   }
   if (sport === 'mlb') {
-    return rawShort.slice(0, 12) || (period > 0 ? `Inn ${period}` : 'LIVE')
+    return translateMlbInning(rawShort, period)
   }
-  return rawShort.slice(0, 12) || 'LIVE'
+  return '进行中'
 }
 
 function extractHighlights(sport: SportKey, comp: any): string[] {
@@ -266,7 +250,7 @@ function extractHighlights(sport: SportKey, comp: any): string[] {
         d?.athletesInvolved?.[0]?.displayName ||
         ''
       const last = player.split(' ').slice(-1)[0] || player
-      const tag = isRed ? 'RED' : d?.penaltyKick ? '(P)' : d?.ownGoal ? '(OG)' : ''
+      const tag = isRed ? '红牌' : d?.penaltyKick ? '(点)' : d?.ownGoal ? '(乌龙)' : ''
       const label = [last, clock, tag].filter(Boolean).join(' ').trim()
       if (label) out.push(label)
     }
@@ -281,14 +265,14 @@ function extractHighlights(sport: SportKey, comp: any): string[] {
     }
     if (sport === 'mlb') {
       const bits: string[] = []
-      if (typeof sit.outs === 'number') bits.push(`${sit.outs} Out`)
+      if (typeof sit.outs === 'number') bits.push(`${sit.outs}出局`)
       if (typeof sit.balls === 'number' && typeof sit.strikes === 'number') {
-        bits.push(`${sit.balls}-${sit.strikes}`)
+        bits.push(`${sit.balls}坏${sit.strikes}好`)
       }
-      const runners = [sit.onFirst ? '1B' : '', sit.onSecond ? '2B' : '', sit.onThird ? '3B' : '']
+      const runners = [sit.onFirst ? '一垒' : '', sit.onSecond ? '二垒' : '', sit.onThird ? '三垒' : '']
         .filter(Boolean)
         .join('/')
-      if (runners) bits.push(runners)
+      if (runners) bits.push(`${runners}有人`)
       if (bits.length) out.push(bits.join(' · '))
     }
   }
@@ -305,7 +289,12 @@ function extractHighlights(sport: SportKey, comp: any): string[] {
       const val = String(top?.displayValue ?? '').trim()
       const cat = String(primary?.shortDisplayName ?? '').trim()
       if (last && val) {
-        out.push(sport === 'nba' ? `${last} ${val}p` : `${last} ${val} ${cat}`.trim())
+        if (sport === 'nba') {
+          out.push(`${last} ${val}分`)
+        } else {
+          const catZh = cat === 'YDS' ? '码' : cat === 'TD' ? '达阵' : cat
+          out.push(`${last} ${val}${catZh}`.trim())
+        }
       }
     }
   }
@@ -321,10 +310,9 @@ function formatLinescoreSummary(sport: SportKey, first: TeamSide, second: TeamSi
   if (sport === 'nba' || sport === 'nfl') {
     const pairs: string[] = []
     for (let i = 0; i < Math.min(count, 5); i++) {
-      const prefix = i < 4 ? `Q${i + 1}` : `OT${i - 3}`
-      pairs.push(`${prefix} ${a[i]}-${b[i]}`)
+      pairs.push(`${a[i]}-${b[i]}`)
     }
-    return pairs.join('  ')
+    return `各节 ${pairs.join('/')}`
   }
   if (sport === 'mlb') {
     return `${first.abbr} ${a.join(' ')} | ${second.abbr} ${b.join(' ')}`
@@ -342,31 +330,31 @@ export function buildMatchFormatting(item: MatchItem, tzOffsetMinutes: number, n
     const top5 = drivers
       .slice(0, 5)
       .map((d) => `${d.pos}.${d.code}`)
-      .join(' ')
+      .join('  ')
 
     const stateLabel =
       item.state === 'in'
-        ? `LIVE ${sessionCode}${laps ? ` L${laps}` : ''}`
+        ? `进行中 ${sessionCode}${laps ? ` 第${laps}圈` : ''}`
         : item.state === 'post'
-          ? `${sessionCode} FT`
+          ? `${sessionCode} 完赛`
           : `${sessionCode} ${formatShortTime(item.startTime, tzOffsetMinutes, nowMs)}`
 
     const line1 = `F1 ${gpShort} · ${stateLabel}`
     const line2 = top3 || item.statusDetail || gpName
 
     const detailLines: string[] = [
-      `F1 · ${gpName}`,
-      `Session: ${sessionCode} · ${item.statusShort}${laps ? ` (${laps} Laps)` : ''}`,
-      `Start: ${formatShortTime(item.startTime, tzOffsetMinutes, nowMs)}`,
+      `F1 · ${gpShort}`,
+      `阶段：${sessionCode} · ${item.statusShort}${laps ? ` (${laps}圈)` : ''}`,
+      `时间：${formatShortTime(item.startTime, tzOffsetMinutes, nowMs)}`,
     ]
     if (drivers.length) {
-      detailLines.push('--- Classification ---')
+      detailLines.push('--- 车手排名 ---')
       for (let i = 0; i < drivers.length; i += 2) {
         const left = drivers[i]
         const right = drivers[i + 1]
-        const lStr = `P${String(left.pos).padStart(2, ' ')} ${left.code} ${left.name.split(' ').slice(-1)[0].slice(0, 10).padEnd(10, ' ')}`
+        const lStr = `P${String(left.pos).padStart(2, ' ')} ${left.code} ${left.name.split(' ').slice(-1)[0].slice(0, 9).padEnd(9, ' ')}`
         const rStr = right
-          ? `  P${String(right.pos).padStart(2, ' ')} ${right.code} ${right.name.split(' ').slice(-1)[0].slice(0, 10)}`
+          ? `  P${String(right.pos).padStart(2, ' ')} ${right.code} ${right.name.split(' ').slice(-1)[0].slice(0, 9)}`
           : ''
         detailLines.push((lStr + rStr).trimEnd())
       }
@@ -385,7 +373,7 @@ export function buildMatchFormatting(item: MatchItem, tzOffsetMinutes: number, n
   // Ball sports
   const home = item.home!
   const away = item.away!
-  // Soccer: HOME vs AWAY; US sports: AWAY @ HOME
+  // 足球：主队 vs 客队；北美体育：客队 @ 主队
   const left = item.sport === 'soccer' ? home : away
   const right = item.sport === 'soccer' ? away : home
   const vsSep = item.sport === 'soccer' ? 'vs' : '@'
@@ -397,26 +385,26 @@ export function buildMatchFormatting(item: MatchItem, tzOffsetMinutes: number, n
 
   const statusTag =
     item.state === 'in'
-      ? `LIVE ${item.statusShort}`
+      ? `进行中 ${item.statusShort}`
       : item.state === 'post'
         ? `${item.statusShort} ${formatShortDate(item.startTime, tzOffsetMinutes)}`.trim()
         : formatShortTime(item.startTime, tzOffsetMinutes, nowMs)
 
   const lsSummary = formatLinescoreSummary(item.sport, left, right)
-  const hlSummary = item.highlights.slice(0, 3).join(', ')
+  const hlSummary = item.highlights.slice(0, 3).join('，')
 
   const detailLines: string[] = [
     `${item.leagueTag} · ${matchup}`,
-    `Status: ${statusTag}`,
-    `${left.abbr}: ${left.name}${left.record ? ` (${left.record})` : ''}`,
-    `${right.abbr}: ${right.name}${right.record ? ` (${right.record})` : ''}`,
+    `状态：${statusTag}`,
+    `${item.sport === 'soccer' ? '主队' : '客队'}：${left.abbr}${left.record ? ` (${left.record})` : ''}`,
+    `${item.sport === 'soccer' ? '客队' : '主队'}：${right.abbr}${right.record ? ` (${right.record})` : ''}`,
   ]
   if (lsSummary) detailLines.push(lsSummary)
   if (item.highlights.length) {
-    detailLines.push('--- Highlights ---')
+    detailLines.push('--- 关键动态 ---')
     detailLines.push(...item.highlights)
   } else if (item.state === 'pre') {
-    detailLines.push(`Kickoff: ${formatShortTime(item.startTime, tzOffsetMinutes, nowMs)}`)
+    detailLines.push(`开赛时间：${formatShortTime(item.startTime, tzOffsetMinutes, nowMs)}`)
   }
 
   return {
@@ -457,16 +445,28 @@ export function parseBallEvent(
       fallbackLeagueSlug ??
       sport,
   )
-  const leagueAbbr = String(rawEvent?.league?.abbreviation ?? '')
   const soccerResolved =
     sport === 'soccer' ? resolveSoccerLeague(rawLeagueSlug, fallbackLeagueSlug) : null
   const leagueSlug = soccerResolved ? soccerResolved.slug : rawLeagueSlug
-  const leagueTag = soccerResolved ? soccerResolved.tag : toLeagueTag(sport, leagueSlug, leagueAbbr)
+  const leagueTag = soccerResolved ? soccerResolved.tag : toLeagueTag(sport, leagueSlug)
+
+  const homeZh = resolveTeamZhName(
+    sport,
+    homeId,
+    rawHome?.team?.shortDisplayName || rawHome?.team?.displayName,
+    rawHome?.team?.abbreviation,
+  )
+  const awayZh = resolveTeamZhName(
+    sport,
+    awayId,
+    rawAway?.team?.shortDisplayName || rawAway?.team?.displayName,
+    rawAway?.team?.abbreviation,
+  )
 
   const home: TeamSide = {
     id: homeId,
-    abbr: normalizeAbbr(sport, homeId, rawHome?.team?.abbreviation, rawHome?.team?.shortDisplayName || rawHome?.team?.displayName),
-    name: String(rawHome?.team?.shortDisplayName ?? rawHome?.team?.displayName ?? homeId),
+    abbr: homeZh,
+    name: homeZh,
     score: readScore(rawHome?.score),
     homeAway: 'home',
     winner: Boolean(rawHome?.winner),
@@ -475,8 +475,8 @@ export function parseBallEvent(
   }
   const away: TeamSide = {
     id: awayId,
-    abbr: normalizeAbbr(sport, awayId, rawAway?.team?.abbreviation, rawAway?.team?.shortDisplayName || rawAway?.team?.displayName),
-    name: String(rawAway?.team?.shortDisplayName ?? rawAway?.team?.displayName ?? awayId),
+    abbr: awayZh,
+    name: awayZh,
     score: readScore(rawAway?.score),
     homeAway: 'away',
     winner: Boolean(rawAway?.winner),
@@ -486,7 +486,12 @@ export function parseBallEvent(
 
   const fallbackTime = formatShortTime(startTime, tzOffsetMinutes, nowMs)
   const statusShort = cleanLiveShortDetail(sport, comp?.status, fallbackTime, state)
-  const statusDetail = String(comp?.status?.type?.detail ?? comp?.status?.type?.description ?? statusShort)
+  const statusDetail =
+    state === 'in'
+      ? `进行中 ${statusShort}`
+      : state === 'post'
+        ? `${statusShort} ${formatShortDate(startTime, tzOffsetMinutes)}`.trim()
+        : statusShort
   const highlights = extractHighlights(sport, comp)
 
   const base: MatchItem = {
@@ -518,7 +523,6 @@ export function parseF1Scoreboard(data: any, tzOffsetMinutes: number, nowMs: num
   const items: MatchItem[] = []
   let nextKickoffMs: number | undefined
 
-  // Check season calendar for next upcoming GP (works even in offseason!)
   const calendar: any[] = data?.leagues?.[0]?.calendar ?? []
   let nextCalendarGp: { label: string; startDate: string; endDate?: string } | null = null
   for (const entry of calendar) {
@@ -527,7 +531,7 @@ export function parseF1Scoreboard(data: any, tzOffsetMinutes: number, nowMs: num
     if (Number.isFinite(endMs) && endMs >= nowMs) {
       if (!nextCalendarGp || startMs < Date.parse(nextCalendarGp.startDate)) {
         nextCalendarGp = {
-          label: String(entry?.label ?? 'F1 Grand Prix'),
+          label: String(entry?.label ?? 'F1大奖赛'),
           startDate: String(entry?.startDate ?? ''),
           endDate: entry?.endDate ? String(entry.endDate) : undefined,
         }
@@ -537,12 +541,11 @@ export function parseF1Scoreboard(data: any, tzOffsetMinutes: number, nowMs: num
 
   const events: any[] = Array.isArray(data?.events) ? data.events : []
   for (const ev of events) {
-    const gpName = String(ev?.name ?? ev?.shortName ?? 'Formula 1 Grand Prix')
-    const gpShort = toShortGpName(gpName)
+    const rawGpName = String(ev?.name ?? ev?.shortName ?? 'F1大奖赛')
+    const gpShort = toShortGpName(rawGpName)
     const comps: any[] = Array.isArray(ev?.competitions) ? ev.competitions : []
     if (!comps.length) continue
 
-    // Track earliest upcoming session kickoff for smart scheduler
     for (const c of comps) {
       const cState = mapState(c?.status?.type?.state, c?.status?.type?.completed)
       const cMs = Date.parse(c?.date ?? ev?.date ?? '')
@@ -553,7 +556,6 @@ export function parseF1Scoreboard(data: any, tzOffsetMinutes: number, nowMs: num
       }
     }
 
-    // Pick the headline session: LIVE > next upcoming > latest completed (preferring Race/Qual/Sprint)
     const liveComp = comps.find((c) => mapState(c?.status?.type?.state, c?.status?.type?.completed) === 'in')
     const upcomingComps = comps
       .filter((c) => mapState(c?.status?.type?.state, c?.status?.type?.completed) === 'pre')
@@ -579,15 +581,15 @@ export function parseF1Scoreboard(data: any, tzOffsetMinutes: number, nowMs: num
       .map((d, idx) => ({
         pos: Number(d?.order) || idx + 1,
         code: toF1DriverCode(d?.athlete),
-        name: String(d?.athlete?.shortName ?? d?.athlete?.displayName ?? `Driver ${idx + 1}`),
+        name: String(d?.athlete?.shortName ?? d?.athlete?.displayName ?? `车手${idx + 1}`),
         status: d?.status?.displayValue ? String(d.status.displayValue) : undefined,
       }))
 
     const statusShort =
       state === 'in'
-        ? `${sessionCode}${laps ? ` L${laps}` : ' LIVE'}`
+        ? `${sessionCode}${laps ? ` 第${laps}圈` : ' 进行中'}`
         : state === 'post'
-          ? `${sessionCode} FT`
+          ? `${sessionCode} 完赛`
           : formatShortTime(startTime, tzOffsetMinutes, nowMs)
 
     const base: MatchItem = {
@@ -598,12 +600,12 @@ export function parseF1Scoreboard(data: any, tzOffsetMinutes: number, nowMs: num
       state,
       startTime,
       statusShort,
-      statusDetail: String(chosen?.status?.type?.detail ?? statusShort),
+      statusDetail: statusShort,
       isFollowed: true,
       followedCount: 1,
       highlights: drivers.slice(0, 5).map((d) => `${d.pos}.${d.code}`),
       f1: {
-        gpName,
+        gpName: `F1 ${gpShort}`,
         gpShort,
         sessionCode,
         laps,
@@ -616,7 +618,6 @@ export function parseF1Scoreboard(data: any, tzOffsetMinutes: number, nowMs: num
     items.push(buildMatchFormatting(base, tzOffsetMinutes, nowMs))
   }
 
-  // If no live/upcoming event in `events` but calendar has a next GP, surface a crisp upcoming GP card
   const hasUpcoming = items.some((i) => i.state === 'in' || i.state === 'pre')
   if (!hasUpcoming && nextCalendarGp) {
     const startMs = Date.parse(nextCalendarGp.startDate)
@@ -632,14 +633,14 @@ export function parseF1Scoreboard(data: any, tzOffsetMinutes: number, nowMs: num
       state: 'pre',
       startTime: nextCalendarGp.startDate,
       statusShort: formatShortTime(nextCalendarGp.startDate, tzOffsetMinutes, nowMs),
-      statusDetail: `Next Grand Prix · ${nextCalendarGp.label}`,
+      statusDetail: `下站预告 · ${gpShort}`,
       isFollowed: true,
       followedCount: 1,
-      highlights: [`Next GP: ${gpShort}`],
+      highlights: [`下站：${gpShort}`],
       f1: {
-        gpName: nextCalendarGp.label,
+        gpName: `F1 ${gpShort}`,
         gpShort,
-        sessionCode: 'GP',
+        sessionCode: '大奖赛',
         drivers: [],
       },
       glassesLine1: '',
@@ -728,9 +729,6 @@ export async function fetchSportSchedule(
   let upstreamCalls = 0
   let nextKickoffMs: number | undefined
 
-  // 1. Fetch today's scoreboard (live scores, today's finals, linescores & leaders in 1 compact call)
-  // 2. In parallel, fetch ultra-lightweight (~20KB) /teams/{id} for each followed team's nextEvent
-  //    (avoids 1.5MB full-season /schedule payloads and stays comfortably inside Worker 10ms CPU limit)
   const [sbResult, teamResults] = await Promise.all([
     fetchSportScoreboard(sport, activeTeams, tzOffsetMinutes, nowMs).catch(() => ({
       items: [] as MatchItem[],
@@ -770,7 +768,6 @@ export async function fetchSportSchedule(
           nextKickoffMs = ms
         }
       }
-      // Keep scoreboard version if already present (scoreboard carries richer linescores/highlights)
       if (!byId.has(parsed.id)) {
         byId.set(parsed.id, parsed)
       }
@@ -796,32 +793,48 @@ export async function fetchMatchDetail(
   const highlights: string[] = []
 
   const headerComp = data?.header?.competitions?.[0]
-  if (headerComp) {
+  if (headerComp && sport !== 'f1') {
     const comps = headerComp.competitors ?? []
-    const statusDetail = headerComp?.status?.type?.shortDetail || headerComp?.status?.type?.detail || ''
+    const st = mapState(headerComp?.status?.type?.state, headerComp?.status?.type?.completed)
+    const fallbackT = formatShortTime(String(headerComp?.date ?? ''), tzOffsetMinutes, Date.now())
+    const statusZh = cleanLiveShortDetail(sport, headerComp?.status, fallbackT, st)
     if (comps.length >= 2) {
       const h = comps.find((c: any) => c.homeAway === 'home') ?? comps[0]
       const a = comps.find((c: any) => c.homeAway === 'away') ?? comps[1]
       const left = sport === 'soccer' ? h : a
       const right = sport === 'soccer' ? a : h
-      const lAbbr = normalizeAbbr(sport, String(left?.id ?? ''), left?.team?.abbreviation)
-      const rAbbr = normalizeAbbr(sport, String(right?.id ?? ''), right?.team?.abbreviation)
-      lines.push(`${toLeagueTag(sport, leagueSlug)} · ${lAbbr} ${readScore(left?.score)}-${readScore(right?.score)} ${rAbbr}`)
-      if (statusDetail) lines.push(`Status: ${statusDetail}`)
+      const lZh = resolveTeamZhName(
+        sport,
+        String(left?.id ?? left?.team?.id ?? ''),
+        left?.team?.shortDisplayName || left?.team?.displayName,
+        left?.team?.abbreviation,
+      )
+      const rZh = resolveTeamZhName(
+        sport,
+        String(right?.id ?? right?.team?.id ?? ''),
+        right?.team?.shortDisplayName || right?.team?.displayName,
+        right?.team?.abbreviation,
+      )
+      const sep = sport === 'soccer' ? 'vs' : '@'
+      const matchup = st === 'pre' ? `${lZh} ${sep} ${rZh}` : `${lZh} ${readScore(left?.score)}-${readScore(right?.score)} ${rZh}`
+      lines.push(`${toLeagueTag(sport, leagueSlug)} · ${matchup}`)
+      lines.push(`状态：${st === 'in' ? `进行中 ${statusZh}` : statusZh}`)
     }
   }
 
-  // Soccer key events (goals / cards)
+  // Soccer key events
   if (sport === 'soccer' && Array.isArray(data?.keyEvents)) {
     const keyEvents = data.keyEvents.filter(
       (k: any) => k?.scoringPlay || /goal|red card/i.test(String(k?.type?.text ?? '')),
     )
     if (keyEvents.length) {
-      lines.push('--- Key Events ---')
+      lines.push('--- 关键事件 ---')
       for (const ke of keyEvents.slice(0, 8)) {
         const clk = ke?.clock?.displayValue ?? ''
-        const txt = String(ke?.shortText ?? ke?.text ?? '').replace(/\s+/g, ' ').trim()
-        const row = `${clk ? `${clk} ` : ''}${txt}`.slice(0, 56)
+        const isRed = /red card/i.test(String(ke?.type?.text ?? ''))
+        const who = ke?.participants?.[0]?.athlete?.shortName || ke?.shortText || ke?.text || ''
+        const tag = isRed ? '红牌' : ke?.scoringPlay ? '进球' : ''
+        const row = `${clk ? `${clk} ` : ''}${tag ? `[${tag}] ` : ''}${String(who).replace(/\s+/g, ' ').trim()}`.slice(0, 44)
         if (row) {
           lines.push(row)
           highlights.push(row)
@@ -830,20 +843,35 @@ export async function fetchMatchDetail(
     }
   }
 
-  // Ball sports team stats or leaders
-  if (Array.isArray(data?.leaders) && data.leaders.length) {
-    lines.push('--- Top Performers ---')
+  // Ball sports top performers
+  if (sport !== 'f1' && Array.isArray(data?.leaders) && data.leaders.length) {
+    lines.push('--- 数据领先 ---')
     for (const teamBlock of data.leaders.slice(0, 2)) {
-      const abbr = teamBlock?.team?.abbreviation ?? ''
+      const tZh = resolveTeamZhName(
+        sport,
+        String(teamBlock?.team?.id ?? ''),
+        teamBlock?.team?.shortDisplayName || teamBlock?.team?.displayName,
+        teamBlock?.team?.abbreviation,
+      )
       const cats = Array.isArray(teamBlock?.leaders) ? teamBlock.leaders.slice(0, 2) : []
       for (const cat of cats) {
         const top = cat?.leaders?.[0]
         if (!top) continue
         const name = top?.athlete?.shortName ?? top?.athlete?.displayName ?? ''
         const val = top?.displayValue ?? ''
-        const label = cat?.shortDisplayName ?? cat?.displayName ?? ''
+        const rawCat = String(cat?.shortDisplayName ?? cat?.displayName ?? '')
+        const catZh =
+          rawCat === 'PTS' || rawCat === 'Pts'
+            ? '得分'
+            : rawCat === 'REB' || rawCat === 'Reb'
+              ? '篮板'
+              : rawCat === 'AST' || rawCat === 'Ast'
+                ? '助攻'
+                : rawCat === 'YDS'
+                  ? '码'
+                  : rawCat
         if (name && val) {
-          const row = `${abbr} ${name}: ${val} ${label}`.trim()
+          const row = `${tZh} ${name}：${val} ${catZh}`.trim()
           lines.push(row)
           highlights.push(row)
         }
@@ -851,11 +879,8 @@ export async function fetchMatchDetail(
     }
   }
 
-  // Venue / kickoff info
-  const venue = data?.gameInfo?.venue?.fullName
-  if (venue) lines.push(`Venue: ${venue}`)
   const startIso = headerComp?.date
-  if (startIso) lines.push(`Time: ${formatShortTime(startIso, tzOffsetMinutes, Date.now())}`)
+  if (startIso) lines.push(`时间：${formatShortTime(startIso, tzOffsetMinutes, Date.now())}`)
 
   return { lines, highlights }
 }

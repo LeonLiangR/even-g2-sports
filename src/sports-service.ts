@@ -213,7 +213,7 @@ export async function fetchSportsFeed(opts: {
       if (!data || !Array.isArray(data.items) || !data.widget) {
         throw new Error('Invalid Worker JSON')
       }
-      return { payload: data, sourceLabel: 'WORKER', isFallback: false }
+      return { payload: data, sourceLabel: '云端同步', isFallback: false }
     } catch (err) {
       workerErr = err instanceof Error ? err.message : String(err)
     }
@@ -225,22 +225,22 @@ export async function fetchSportsFeed(opts: {
     if (direct.items.length > 0) {
       return {
         payload: direct,
-        sourceLabel: 'ESPN DIRECT',
+        sourceLabel: 'ESPN 直连',
         isFallback: false,
-        errorDetail: workerErr ? `Worker fallback (${workerErr})` : undefined,
+        errorDetail: workerErr ? `已自动切换 ESPN 直连 (${workerErr})` : undefined,
       }
     }
   } catch (err) {
     const directErr = err instanceof Error ? err.message : String(err)
-    workerErr = workerErr ? `${workerErr}; Direct: ${directErr}` : directErr
+    workerErr = workerErr ? `${workerErr}; 直连失败: ${directErr}` : directErr
   }
 
   // 3. Offline bundled cache
   return {
     payload: BUNDLED_FALLBACK,
-    sourceLabel: 'CACHED',
+    sourceLabel: '离线缓存',
     isFallback: true,
-    errorDetail: workerErr || 'Offline cache',
+    errorDetail: workerErr || '网络不可用，已显示离线缓存',
   }
 }
 

@@ -7,10 +7,10 @@
   },
   "data": {
     "interval": 60,
-    "endpoint": "https://even-g2-sports.YOUR_SUBDOMAIN.workers.dev/feed",
+    "endpoint": "https://even-g2-sports.leonliang0316.workers.dev/feed",
     "request": {
       "method": "GET",
-      "url": "https://even-g2-sports.YOUR_SUBDOMAIN.workers.dev/feed"
+      "url": "https://even-g2-sports.leonliang0316.workers.dev/feed"
     },
     "responseMap": {
       "card1": "$.widget.card1",
@@ -27,14 +27,14 @@
     "config": {},
     "response": {
       "widget": {
-        "card1": "BOS vs SAS\nNBA · Syncing...",
-        "card2": "ARS vs CHE\nEPL · Syncing...",
-        "card3": "BAL @ SF\nNFL · Syncing...",
-        "card4": "F1 · RACE\n1.VER 2.NOR 3.LEC",
-        "exp1": "[NBA] BOS vs SAS · Syncing live feed\nBoston Celtics @ San Antonio Spurs",
-        "exp2": "[EPL] ARS vs CHE · Syncing live feed\nArsenal vs Chelsea",
-        "exp3": "[NFL] BAL @ SF · Syncing live feed\nBaltimore Ravens @ San Francisco 49ers",
-        "exp4": "[F1] Formula 1 · Syncing standings\n1.VER  2.NOR  3.LEC  4.PIA  5.HAM"
+        "card1": "凯尔特人 @ 马刺\nNBA · 正在同步...",
+        "card2": "多特蒙德 vs 巴塞罗那\n欧冠 · 正在同步...",
+        "card3": "乌鸦 @ 49人\nNFL · 正在同步...",
+        "card4": "F1 阿布扎比站 · 正赛\n1.VER 2.PIA 3.ANT",
+        "exp1": "[NBA] 凯尔特人 @ 马刺 · 正在同步实时比分\n智能调度已就绪",
+        "exp2": "[欧冠] 多特蒙德 vs 巴塞罗那 · 正在同步实时比分\n智能调度已就绪",
+        "exp3": "[NFL] 乌鸦 @ 49人 · 正在同步实时比分\n智能调度已就绪",
+        "exp4": "[F1] 阿布扎比站 · 正在同步实时排名\n1.VER  2.PIA  3.ANT  4.RUS  5.NOR"
       }
     }
   },

@@ -1,7 +1,6 @@
 /**
- * Official FIA 3-letter F1 driver abbreviations (covers 2024–2027 grid & reserves).
- * ESPN's racing/f1 endpoint omits `athlete.abbreviation`, returning `shortName` like
- * "M. Verstappen" or `displayName` like "Max Verstappen".
+ * Official FIA 3-letter F1 driver abbreviations (strictly kept as 3-letter English codes per user preference),
+ * paired with Simplified Chinese Grand Prix and session names.
  */
 const DRIVER_SURNAME_TO_FIA: Record<string, string> = {
   verstappen: 'VER',
@@ -63,7 +62,6 @@ export function toF1DriverCode(athlete?: {
   const rawName = (athlete.displayName || athlete.fullName || athlete.shortName || '').trim()
   if (!rawName) return 'DRV'
 
-  // Strip accents for clean matching
   const normalized = rawName
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -83,58 +81,61 @@ export function toF1DriverCode(athlete?: {
     }
   }
   const letters = last.replace(/[^a-z]/g, '').toUpperCase()
-  return (letters.slice(0, 3) || 'DRV')
+  return letters.slice(0, 3) || 'DRV'
 }
 
-const GP_SHORT_MAP: Array<[RegExp, string]> = [
-  [/australian/i, 'AUS GP'],
-  [/chinese/i, 'CHN GP'],
-  [/japanese/i, 'JPN GP'],
-  [/bahrain/i, 'BHR GP'],
-  [/saudi/i, 'SAU GP'],
-  [/miami/i, 'MIA GP'],
-  [/emilia|imola/i, 'IMO GP'],
-  [/monaco/i, 'MON GP'],
-  [/spanish|spain|madrid|barcelona/i, 'ESP GP'],
-  [/canadian|canada/i, 'CAN GP'],
-  [/austrian|austria/i, 'AUT GP'],
-  [/british|great britain|silverstone/i, 'GBR GP'],
-  [/belgian|belgium/i, 'BEL GP'],
-  [/hungarian|hungary/i, 'HUN GP'],
-  [/dutch|netherlands/i, 'NED GP'],
-  [/italian|italy|monza/i, 'ITA GP'],
-  [/azerbaijan|baku/i, 'AZE GP'],
-  [/singapore/i, 'SIN GP'],
-  [/united states|austin/i, 'USA GP'],
-  [/mexico|mexican/i, 'MEX GP'],
-  [/sao paulo|brazil/i, 'BRA GP'],
-  [/las vegas/i, 'LV GP'],
-  [/qatar/i, 'QAT GP'],
-  [/abu dhabi/i, 'ABU GP'],
+const GP_ZH_MAP: Array<[RegExp, string]> = [
+  [/australian/i, '澳大利亚站'],
+  [/chinese/i, '中国站'],
+  [/japanese/i, '日本站'],
+  [/bahrain/i, '巴林站'],
+  [/saudi/i, '沙特站'],
+  [/miami/i, '迈阿密站'],
+  [/emilia|imola/i, '伊莫拉站'],
+  [/monaco/i, '摩纳哥站'],
+  [/spanish|spain|madrid|barcelona/i, '西班牙站'],
+  [/canadian|canada/i, '加拿大站'],
+  [/austrian|austria/i, '奥地利站'],
+  [/british|great britain|silverstone/i, '英国站'],
+  [/belgian|belgium/i, '比利时站'],
+  [/hungarian|hungary/i, '匈牙利站'],
+  [/dutch|netherlands/i, '荷兰站'],
+  [/italian|italy|monza/i, '意大利站'],
+  [/azerbaijan|baku/i, '阿塞拜疆站'],
+  [/singapore/i, '新加坡站'],
+  [/united states|austin/i, '美国站'],
+  [/mexico|mexican/i, '墨西哥站'],
+  [/sao paulo|brazil/i, '巴西站'],
+  [/las vegas/i, '拉斯维加斯站'],
+  [/qatar/i, '卡塔尔站'],
+  [/abu dhabi/i, '阿布扎比站'],
 ]
 
 export function toShortGpName(fullName: string): string {
-  for (const [pattern, short] of GP_SHORT_MAP) {
-    if (pattern.test(fullName)) return short
+  for (const [pattern, zh] of GP_ZH_MAP) {
+    if (pattern.test(fullName)) return zh
   }
   const cleaned = fullName
     .replace(/Formula\s*1/gi, '')
-    .replace(/Grand Prix/gi, 'GP')
-    .replace(/\b(Qatar Airways|Heineken|Etihad Airways|Aramco|Rolex|Pirelli|Lenovo|AWS|MSC Cruises|Crypto\.com|Gulf Air|STC|Louis Vuitton|Tag Heuer|Moet|Moët)\b/gi, '')
+    .replace(/Grand Prix/gi, '大奖赛')
+    .replace(
+      /\b(Qatar Airways|Heineken|Etihad Airways|Aramco|Rolex|Pirelli|Lenovo|AWS|MSC Cruises|Crypto\.com|Gulf Air|STC|Louis Vuitton|Tag Heuer|Moet|Moët)\b/gi,
+      '',
+    )
     .replace(/\s+/g, ' ')
     .trim()
-  return cleaned.slice(0, 14) || 'F1 GP'
+  return cleaned.slice(0, 10) || 'F1大奖赛'
 }
 
 export function normalizeSessionCode(raw?: string): string {
   const s = (raw ?? '').trim().toUpperCase()
-  if (!s) return 'RACE'
-  if (s === 'QUAL' || s.startsWith('QUAL')) return 'QUAL'
-  if (s === 'SQ' || s.includes('SPRINT QUAL') || s.includes('SHOOTOUT')) return 'SQ'
-  if (s === 'SPRINT' || s === 'SR') return 'SPR'
-  if (s === 'RACE') return 'RACE'
-  if (s.startsWith('FP') || s.startsWith('P1') || s.startsWith('P2') || s.startsWith('P3')) {
-    return s.startsWith('FP') ? s.slice(0, 3) : `FP${s.slice(1, 2)}`
-  }
-  return s.slice(0, 5)
+  if (!s) return '正赛'
+  if (s === 'QUAL' || s.startsWith('QUAL')) return '排位赛'
+  if (s === 'SQ' || s.includes('SPRINT QUAL') || s.includes('SHOOTOUT')) return '冲刺排位'
+  if (s === 'SPRINT' || s === 'SR') return '冲刺赛'
+  if (s === 'RACE') return '正赛'
+  if (s === 'FP1' || s === 'P1') return '一练'
+  if (s === 'FP2' || s === 'P2') return '二练'
+  if (s === 'FP3' || s === 'P3') return '三练'
+  return s.slice(0, 6)
 }

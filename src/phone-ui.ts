@@ -30,11 +30,18 @@ function pad2(n: number): string {
   return String(n).padStart(2, '0')
 }
 
+function formatModeLabel(lane: LaneTelemetry): string {
+  if (lane.mode === 'LIVE') return '直播'
+  if (lane.mode === 'PRE') return '赛前'
+  if (lane.mode === 'SLEEP') return '休眠'
+  return '休赛'
+}
+
 function formatTtlCompact(lane: LaneTelemetry): string {
-  if (lane.mode === 'LIVE') return `${lane.ttlSeconds}s`
-  if (lane.mode === 'PRE') return `${Math.round(lane.ttlSeconds / 60)}m`
-  if (lane.mode === 'SLEEP') return '0 live'
-  return 'OFF'
+  if (lane.mode === 'LIVE') return `${lane.ttlSeconds}秒`
+  if (lane.mode === 'PRE') return `${Math.round(lane.ttlSeconds / 60)}分`
+  if (lane.mode === 'SLEEP') return '0轮询'
+  return '休赛'
 }
 
 export class PhoneUI {
@@ -49,7 +56,7 @@ export class PhoneUI {
   private glassesConnected = false
   private widgetPreviewMode: 'card' | 'expanded' = 'card'
   private loading = false
-  private statusMsg = 'SYNCING'
+  private statusMsg = '同步中'
   private noticeMsg = ''
   private saveStatusMsg = ''
   private settingsOpen = false
@@ -89,7 +96,7 @@ export class PhoneUI {
   private renderLensPreview(): string {
     const w = this.payload?.widget
     if (!w) {
-      return '<div class="lens lens-card"><div class="lens-empty">SYNCING LIVE FEED...</div></div>'
+      return '<div class="lens lens-card"><div class="lens-empty">正在同步实时比分...</div></div>'
     }
     if (this.widgetPreviewMode === 'card') {
       return `
@@ -117,7 +124,7 @@ export class PhoneUI {
     const order: SportKey[] = ['nba', 'soccer', 'nfl', 'mlb', 'f1']
     const labels: Record<SportKey, string> = {
       nba: 'NBA',
-      soccer: 'SOC',
+      soccer: '足球',
       nfl: 'NFL',
       mlb: 'MLB',
       f1: 'F1',
@@ -133,9 +140,9 @@ export class PhoneUI {
           <div class="sched-chip mode-${modeCls}">
             <div class="sched-top">
               <span class="sched-sport">${labels[sport]}</span>
-              <span class="sched-badge">${lane.mode === 'OFFSEASON' ? 'OFF' : lane.mode}</span>
+              <span class="sched-badge">${escapeHtml(formatModeLabel(lane))}</span>
             </div>
-            <div class="sched-meta">${escapeHtml(formatTtlCompact(lane))} · ${lane.upstreamCallsToday}c</div>
+            <div class="sched-meta">${escapeHtml(formatTtlCompact(lane))} · ${lane.upstreamCallsToday}次</div>
           </div>
         `
       })
@@ -144,8 +151,8 @@ export class PhoneUI {
     return `
       <section class="sched-panel">
         <div class="sched-head">
-          <span class="mono-tag">SMART SCHEDULER</span>
-          <span class="sched-summary">POLL ${this.payload?.nextPollSec ?? 60}S · ${totalCalls} CALLS TODAY</span>
+          <span class="mono-tag">智能开赛调度</span>
+          <span class="sched-summary">下次轮询 ${this.payload?.nextPollSec ?? 60}秒 · 今日 ${totalCalls} 次请求</span>
         </div>
         <div class="sched-grid">${cells}</div>
       </section>
@@ -170,7 +177,7 @@ export class PhoneUI {
         <div class="f1-title">${escapeHtml(item.f1.gpShort)} <span class="f1-sess">${escapeHtml(item.f1.sessionCode)}</span></div>
         <div class="f1-row">${top5 || `<span class="muted">${escapeHtml(item.f1.gpName)}</span>`}</div>
       `
-      subHtml = item.f1.gpName
+      subHtml = item.f1.laps ? `共 ${item.f1.laps} 圈 · 轻点展开完整车手排名` : item.f1.gpName
     } else if (item.home && item.away) {
       const left = item.sport === 'soccer' ? item.home : item.away
       const right = item.sport === 'soccer' ? item.away : item.home
@@ -183,12 +190,12 @@ export class PhoneUI {
         <div class="score-row">
           <div class="team-col">
             <span class="team-abbr">${escapeHtml(left.abbr)}</span>
-            <span class="team-name">${escapeHtml(left.name)}</span>
+            <span class="team-name">${item.sport === 'soccer' ? '主队' : '客队'}${left.record ? ` · ${escapeHtml(left.record)}` : ''}</span>
           </div>
           <div class="score-box">${scoreMid}</div>
           <div class="team-col team-right">
             <span class="team-abbr">${escapeHtml(right.abbr)}</span>
-            <span class="team-name">${escapeHtml(right.name)}</span>
+            <span class="team-name">${item.sport === 'soccer' ? '客队' : '主队'}${right.record ? ` · ${escapeHtml(right.record)}` : ''}</span>
           </div>
         </div>
       `
@@ -208,10 +215,10 @@ export class PhoneUI {
         <div class="match-head">
           <div class="match-tags">
             <span class="league-tag">${escapeHtml(item.leagueTag)}</span>
-            ${item.state === 'in' ? '<span class="live-badge"><span class="mini-dot"></span>LIVE</span>' : ''}
-            ${item.followedCount >= 2 ? '<span class="derby-badge">H2H</span>' : ''}
+            ${item.state === 'in' ? '<span class="live-badge"><span class="mini-dot"></span>进行中</span>' : ''}
+            ${item.followedCount >= 2 ? '<span class="derby-badge">双关注</span>' : ''}
           </div>
-          <span class="match-clock">${escapeHtml(item.statusShort)}</span>
+          <span class="match-clock">${escapeHtml(item.statusDetail)}</span>
         </div>
         ${scorelineHtml}
         ${subHtml ? `<div class="match-sub">${escapeHtml(subHtml)}</div>` : ''}
@@ -239,7 +246,6 @@ export class PhoneUI {
           (t) => `
           <button type="button" class="team-toggle ${t.enabled ? 'on' : ''}" data-toggle-team="${escapeHtml(t.sport)}:${escapeHtml(t.id)}">
             <span class="tt-abbr">${escapeHtml(t.abbr)}</span>
-            <span class="tt-name">${escapeHtml(t.name)}</span>
           </button>
         `,
         )
@@ -255,17 +261,16 @@ export class PhoneUI {
     return `
       <section class="settings-card">
         <div class="settings-block">
-          <div class="settings-title">WATCHLIST (SYNCED TO WORKER KV)</div>
+          <div class="settings-title">关注列表（同步至云端 KV，免重打包）</div>
           ${renderGroup('nba', 'NBA')}
-          ${renderGroup('soccer', 'SOCCER (ALL COMPS)')}
+          ${renderGroup('soccer', '足球（自动覆盖联赛 + 欧战 + 杯赛）')}
           ${renderGroup('nfl', 'NFL')}
           ${renderGroup('mlb', 'MLB')}
           <div class="wl-group">
-            <div class="wl-group-title">MOTORSPORT</div>
+            <div class="wl-group-title">赛车</div>
             <div class="wl-chips">
               <button type="button" class="team-toggle ${this.watchlist.f1Enabled ? 'on' : ''}" id="toggle-f1-btn">
-                <span class="tt-abbr">F1</span>
-                <span class="tt-name">All Formula 1 Sessions</span>
+                <span class="tt-abbr">F1 全部赛事</span>
               </button>
             </div>
           </div>
@@ -273,19 +278,19 @@ export class PhoneUI {
           <div class="add-team-row">
             <select id="add-sport" class="field-input compact">
               <option value="nba">NBA</option>
-              <option value="soccer">SOC</option>
+              <option value="soccer">足球</option>
               <option value="nfl">NFL</option>
               <option value="mlb">MLB</option>
             </select>
             <input id="add-id" class="field-input compact" placeholder="ESPN ID" />
-            <input id="add-abbr" class="field-input compact" placeholder="ABBR" maxlength="4" />
-            <input id="add-name" class="field-input" placeholder="Team Name" />
-            <button type="button" class="btn-secondary" id="add-team-btn">Add</button>
+            <input id="add-abbr" class="field-input compact" placeholder="队名" maxlength="10" />
+            <input id="add-name" class="field-input" placeholder="备注（可选）" />
+            <button type="button" class="btn-secondary" id="add-team-btn">添加</button>
           </div>
 
           <div class="wl-actions">
-            <button type="button" class="btn-primary" id="save-watchlist-btn">Save & Sync Watchlist</button>
-            <button type="button" class="btn-ghost" id="reset-watchlist-btn">Reset Defaults</button>
+            <button type="button" class="btn-primary" id="save-watchlist-btn">保存并同步关注列表</button>
+            <button type="button" class="btn-ghost" id="reset-watchlist-btn">恢复默认</button>
           </div>
           ${this.saveStatusMsg ? `<div class="save-msg">${escapeHtml(this.saveStatusMsg)}</div>` : ''}
         </div>
@@ -293,13 +298,13 @@ export class PhoneUI {
         <div class="settings-divider"></div>
 
         <div class="settings-block">
-          <div class="settings-title">ENDPOINT & FETCH MODE</div>
+          <div class="settings-title">数据源与同步模式</div>
           <div class="mode-row">
             <button type="button" class="mode-btn ${this.fetchMode === 'auto' ? 'active' : ''}" data-mode="auto">
-              AUTO (Worker → ESPN)
+              自动（Worker → ESPN）
             </button>
             <button type="button" class="mode-btn ${this.fetchMode === 'direct' ? 'active' : ''}" data-mode="direct">
-              ESPN DIRECT
+              仅 ESPN 直连
             </button>
           </div>
           <div class="url-row">
@@ -310,10 +315,10 @@ export class PhoneUI {
               value="${escapeHtml(this.workerUrl)}"
               placeholder="${escapeHtml(DEFAULT_WORKER_URL)}"
             />
-            <button type="button" class="btn-secondary" id="save-settings-btn">Save</button>
+            <button type="button" class="btn-secondary" id="save-settings-btn">保存</button>
           </div>
           <div class="hint-text">
-            Dashboard widget uses your deployed Worker <code>/feed</code> (60s). Plugin automatically falls back to ESPN direct if Worker is unreachable.
+            眼镜小组件每 60 秒轮询 Worker <code>/feed</code>；若 Worker 暂时不可达，插件页会自动降级直连 ESPN。
           </div>
         </div>
       </section>
@@ -344,7 +349,7 @@ export class PhoneUI {
 
     const listHtml = items.length
       ? items.map((item) => this.renderMatchCard(item)).join('')
-      : '<div class="empty-state">No matches in current window for this channel.</div>'
+      : '<div class="empty-state">当前频道暂无近期关注赛事</div>'
 
     this.root.innerHTML = `
       <div class="shell">
@@ -353,18 +358,18 @@ export class PhoneUI {
             <div class="eyebrow">
               <span class="status-dot ${dotClass}"></span>
               <span>${escapeHtml(this.statusMsg)}</span>
-              ${liveCount > 0 ? `<span>· ${liveCount} LIVE</span>` : ''}
-              <span>· ${this.glassesConnected ? 'G2 LINKED' : 'PREVIEW'}</span>
+              ${liveCount > 0 ? `<span>· ${liveCount}场进行中</span>` : ''}
+              <span>· ${this.glassesConnected ? 'G2 已连接' : '预览模式'}</span>
             </div>
-            <h1 class="brand">LIVE SCORES</h1>
+            <h1 class="brand">实时比分</h1>
           </div>
           <div class="mast-actions">
             <button class="icon-pill" id="toggle-settings-btn" type="button">
-              <span>${this.settingsOpen ? 'Close' : 'Watchlist'}</span>
+              <span>${this.settingsOpen ? '收起' : '关注列表'}</span>
             </button>
             <button class="icon-pill" id="refresh-btn" type="button" ${this.loading ? 'disabled' : ''}>
               <span class="refresh-glyph ${this.loading ? 'spin' : ''}">↻</span>
-              <span>Sync</span>
+              <span>同步</span>
             </button>
           </div>
         </header>
@@ -376,12 +381,12 @@ export class PhoneUI {
         <section class="hardware-card">
           <div class="hardware-head">
             <div class="hardware-label">
-              <span class="mono-tag">G2 WIDGET</span>
+              <span class="mono-tag">G2 看板预览</span>
               <span class="hardware-sub">${this.payload?.updatedAtDisplay ?? '--/-- --:--'}</span>
             </div>
             <div class="segment">
-              <button class="seg-btn ${this.widgetPreviewMode === 'card' ? 'active' : ''}" data-lens="card" type="button">Card</button>
-              <button class="seg-btn ${this.widgetPreviewMode === 'expanded' ? 'active' : ''}" data-lens="expanded" type="button">Expanded</button>
+              <button class="seg-btn ${this.widgetPreviewMode === 'card' ? 'active' : ''}" data-lens="card" type="button">卡片</button>
+              <button class="seg-btn ${this.widgetPreviewMode === 'expanded' ? 'active' : ''}" data-lens="expanded" type="button">展开</button>
             </div>
           </div>
           <div class="lens-stage">${this.renderLensPreview()}</div>
@@ -389,7 +394,7 @@ export class PhoneUI {
 
         ${this.renderSchedulerStrip()}
 
-        <nav class="pills" aria-label="Sport Filter">${pillsHtml}</nav>
+        <nav class="pills" aria-label="赛事筛选">${pillsHtml}</nav>
 
         <main class="feed-list">${listHtml}</main>
       </div>
@@ -447,7 +452,6 @@ export class PhoneUI {
       })
     })
 
-    // Watchlist & settings interactions
     this.root.querySelectorAll<HTMLButtonElement>('[data-toggle-team]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const key = btn.dataset.toggleTeam ?? ''
@@ -474,7 +478,7 @@ export class PhoneUI {
       const nameEl = this.root.querySelector<HTMLInputElement>('#add-name')
       const sport = (sportEl?.value ?? 'nba') as Exclude<SportKey, 'f1'>
       const id = (idEl?.value ?? '').trim()
-      const abbr = (abbrEl?.value ?? '').trim().toUpperCase()
+      const abbr = (abbrEl?.value ?? '').trim()
       const name = (nameEl?.value ?? '').trim() || abbr
       if (!id || !abbr) return
       const exists = this.watchlist.teams.some((t) => t.sport === sport && t.id === id)
@@ -486,7 +490,7 @@ export class PhoneUI {
             {
               id,
               sport,
-              abbr: abbr.slice(0, 4),
+              abbr: abbr.slice(0, 10),
               name,
               leagueSlug: sport === 'soccer' ? 'eng.1' : sport,
               enabled: true,

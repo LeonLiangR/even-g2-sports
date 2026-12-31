@@ -99,7 +99,7 @@ function buildContextMenu(): MenuContainerProperty {
   return new MenuContainerProperty({
     menuItems: [
       ...CHANNELS.map((c) => new MenuItemProperty({ itemID: c.menuId, itemName: c.label })),
-      new MenuItemProperty({ itemID: MENU_REFRESH_ID, itemName: 'REFRESH' }),
+      new MenuItemProperty({ itemID: MENU_REFRESH_ID, itemName: '刷新比分' }),
     ],
   })
 }
@@ -413,8 +413,8 @@ export class G2SportsReader {
 
     if (!items.length) {
       return {
-        header: pxTruncate(`${meta.label}   HOLD MENU TO REFRESH`, BODY_WIDTH),
-        body: this.payload ? `No ${meta.label} matches in current window.` : 'Syncing live scores...',
+        header: pxTruncate(`${meta.label}   长按菜单刷新`, BODY_WIDTH),
+        body: this.payload ? `当前暂无${meta.label}关注赛事` : '正在同步实时比分...',
       }
     }
 
@@ -424,8 +424,8 @@ export class G2SportsReader {
     if (this.screen === 'detail') {
       const pageHint =
         this.detailPages.length > 1
-          ? `P${this.detailPageIndex + 1}/${this.detailPages.length} · SWIPE`
-          : 'TAP NEXT · 2x BACK'
+          ? `第${this.detailPageIndex + 1}/${this.detailPages.length}页 · 滑翻页`
+          : '轻点下场 · 双击返回'
       const header = pxTruncate(
         `${cur.leagueTag} · ${pad2(idx + 1)}/${pad2(items.length)}   ${pageHint}`,
         BODY_WIDTH,
@@ -445,10 +445,10 @@ export class G2SportsReader {
     }
 
     const liveInView = items.filter((m) => m.state === 'in').length
-    const liveBadge = liveInView > 0 ? `${liveInView} LIVE` : this.payload?.updatedAtDisplay ?? ''
+    const liveBadge = liveInView > 0 ? `${liveInView}场进行中` : this.payload?.updatedAtDisplay ?? ''
     const arrows = `${this.viewportStart > 0 ? '▲' : ''}${end < items.length ? '▼' : ''}`
     const header = pxTruncate(
-      `${meta.label} · ${pad2(idx + 1)}/${pad2(items.length)} · ${liveBadge} ${arrows}  TAP DETAIL`,
+      `${meta.short} · ${pad2(idx + 1)}/${pad2(items.length)} · ${liveBadge} ${arrows}  轻点详情`,
       BODY_WIDTH,
     )
 

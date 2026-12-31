@@ -1,253 +1,58 @@
 {
-  "schemaVersion": 1,
-  "updatedAt": "2026-12-30T12:44:51.284713Z",
-  "updatedAtDisplay": "12/30 20:44",
+  "schemaVersion": 2,
+  "updatedAt": "2026-12-31T01:59:28.241111Z",
+  "updatedAtDisplay": "12/31 09:59",
   "source": "bundled-cache",
-  "nextPollSec": 120,
-  "liveCount": 0,
+  "nextPollSec": 25,
+  "liveCount": 1,
   "widget": {
-    "card1": "CRY vs BOU\nEPL · Tmr 03:30",
-    "card2": "FUL vs ARS\nEPL · Tmr 03:30",
-    "card3": "MAN vs SUN\nEPL · Tmr 03:30",
-    "card4": "IPS vs CHE\nEPL · Tmr 04:15",
-    "exp1": "[EPL] CRY vs BOU · Tmr 03:30\nC Palace vs Bournemouth",
-    "exp2": "[EPL] FUL vs ARS · Tmr 03:30\nFulham vs Arsenal",
-    "exp3": "[EPL] MAN vs SUN · Tmr 03:30\nMan Utd vs Sunderland",
-    "exp4": "[EPL] IPS vs CHE · Tmr 04:15\nIpswich vs Chelsea"
+    "card1": "凯尔特人 54-38 公牛\nNBA · 进行中 第2节 4:27",
+    "card2": "马刺 @ 黄蜂\nNBA · 明天 02:00",
+    "card3": "乌鸦 @ 猛虎\nNFL · 明天 09:15",
+    "card4": "伊普斯维奇 0-4 切尔西\n英超 · 完赛 12/31",
+    "exp1": "[NBA] 凯尔特人 54-38 公牛 · 进行中 第2节 4:27\nNBA · 凯尔特人 @ 公牛",
+    "exp2": "[NBA] 马刺 @ 黄蜂 · 明天 02:00\nNBA · 马刺 @ 黄蜂",
+    "exp3": "[NFL] 乌鸦 @ 猛虎 · 明天 09:15\nNFL · 乌鸦 @ 猛虎",
+    "exp4": "[英超] 伊普斯维奇 0-4 切尔西 · 完赛 12/31\n英超 · 伊普斯维奇 vs 切尔西"
   },
   "items": [
-    {
-      "id": "soccer:401879193",
-      "sport": "soccer",
-      "leagueTag": "EPL",
-      "leagueSlug": "eng.1",
-      "state": "pre",
-      "startTime": "2026-12-30T19:30:00Z",
-      "statusShort": "Tmr 03:30",
-      "statusDetail": "Tmr 03:30",
-      "isFollowed": true,
-      "followedCount": 1,
-      "home": {
-        "id": "384",
-        "abbr": "CRY",
-        "name": "C Palace",
-        "score": "0",
-        "homeAway": "home",
-        "winner": false,
-        "linescores": []
-      },
-      "away": {
-        "id": "349",
-        "abbr": "BOU",
-        "name": "Bournemouth",
-        "score": "0",
-        "homeAway": "away",
-        "winner": false,
-        "linescores": []
-      },
-      "highlights": [],
-      "glassesLine1": "EPL · CRY vs BOU",
-      "glassesLine2": "Tmr 03:30",
-      "detailLines": [
-        "EPL · CRY vs BOU",
-        "Status: Tmr 03:30",
-        "CRY: C Palace",
-        "BOU: Bournemouth"
-      ]
-    },
-    {
-      "id": "soccer:401879191",
-      "sport": "soccer",
-      "leagueTag": "EPL",
-      "leagueSlug": "eng.1",
-      "state": "pre",
-      "startTime": "2026-12-30T19:30:00Z",
-      "statusShort": "Tmr 03:30",
-      "statusDetail": "Tmr 03:30",
-      "isFollowed": true,
-      "followedCount": 1,
-      "home": {
-        "id": "370",
-        "abbr": "FUL",
-        "name": "Fulham",
-        "score": "0",
-        "homeAway": "home",
-        "winner": false,
-        "linescores": []
-      },
-      "away": {
-        "id": "359",
-        "abbr": "ARS",
-        "name": "Arsenal",
-        "score": "0",
-        "homeAway": "away",
-        "winner": false,
-        "linescores": []
-      },
-      "highlights": [],
-      "glassesLine1": "EPL · FUL vs ARS",
-      "glassesLine2": "Tmr 03:30",
-      "detailLines": [
-        "EPL · FUL vs ARS",
-        "Status: Tmr 03:30",
-        "FUL: Fulham",
-        "ARS: Arsenal"
-      ]
-    },
-    {
-      "id": "soccer:401879188",
-      "sport": "soccer",
-      "leagueTag": "EPL",
-      "leagueSlug": "eng.1",
-      "state": "pre",
-      "startTime": "2026-12-30T19:30:00Z",
-      "statusShort": "Tmr 03:30",
-      "statusDetail": "Tmr 03:30",
-      "isFollowed": true,
-      "followedCount": 1,
-      "home": {
-        "id": "360",
-        "abbr": "MAN",
-        "name": "Man Utd",
-        "score": "0",
-        "homeAway": "home",
-        "winner": false,
-        "linescores": []
-      },
-      "away": {
-        "id": "366",
-        "abbr": "SUN",
-        "name": "Sunderland",
-        "score": "0",
-        "homeAway": "away",
-        "winner": false,
-        "linescores": []
-      },
-      "highlights": [],
-      "glassesLine1": "EPL · MAN vs SUN",
-      "glassesLine2": "Tmr 03:30",
-      "detailLines": [
-        "EPL · MAN vs SUN",
-        "Status: Tmr 03:30",
-        "MAN: Man Utd",
-        "SUN: Sunderland"
-      ]
-    },
-    {
-      "id": "soccer:401879189",
-      "sport": "soccer",
-      "leagueTag": "EPL",
-      "leagueSlug": "eng.1",
-      "state": "pre",
-      "startTime": "2026-12-30T20:15:00Z",
-      "statusShort": "Tmr 04:15",
-      "statusDetail": "Tmr 04:15",
-      "isFollowed": true,
-      "followedCount": 1,
-      "home": {
-        "id": "373",
-        "abbr": "IPS",
-        "name": "Ipswich",
-        "score": "0",
-        "homeAway": "home",
-        "winner": false,
-        "linescores": []
-      },
-      "away": {
-        "id": "363",
-        "abbr": "CHE",
-        "name": "Chelsea",
-        "score": "0",
-        "homeAway": "away",
-        "winner": false,
-        "linescores": []
-      },
-      "highlights": [],
-      "glassesLine1": "EPL · IPS vs CHE",
-      "glassesLine2": "Tmr 04:15",
-      "detailLines": [
-        "EPL · IPS vs CHE",
-        "Status: Tmr 04:15",
-        "IPS: Ipswich",
-        "CHE: Chelsea"
-      ]
-    },
     {
       "id": "nba:401910222",
       "sport": "nba",
       "leagueTag": "NBA",
       "leagueSlug": "nba",
-      "state": "pre",
+      "state": "in",
       "startTime": "2026-12-31T01:00:00Z",
-      "statusShort": "Tmr 09:00",
-      "statusDetail": "Tmr 09:00",
+      "statusShort": "第2节 4:27",
+      "statusDetail": "进行中 第2节 4:27",
       "isFollowed": true,
       "followedCount": 1,
       "home": {
         "id": "4",
-        "abbr": "CHI",
-        "name": "Bulls",
-        "score": "",
+        "abbr": "公牛",
+        "name": "公牛",
+        "score": "38",
         "homeAway": "home",
         "winner": false,
         "linescores": []
       },
       "away": {
         "id": "2",
-        "abbr": "BOS",
-        "name": "Celtics",
-        "score": "",
+        "abbr": "凯尔特人",
+        "name": "凯尔特人",
+        "score": "54",
         "homeAway": "away",
         "winner": false,
         "linescores": []
       },
       "highlights": [],
-      "glassesLine1": "NBA · BOS @ CHI",
-      "glassesLine2": "Tmr 09:00",
+      "glassesLine1": "NBA · 凯尔特人 54-38 公牛",
+      "glassesLine2": "进行中 第2节 4:27",
       "detailLines": [
-        "NBA · BOS @ CHI",
-        "Status: Tmr 09:00",
-        "BOS: Celtics",
-        "CHI: Bulls"
-      ]
-    },
-    {
-      "id": "nba:401910215",
-      "sport": "nba",
-      "leagueTag": "NBA",
-      "leagueSlug": "nba",
-      "state": "post",
-      "startTime": "2026-12-30T01:00:00Z",
-      "statusShort": "FINAL",
-      "statusDetail": "FINAL 12/30",
-      "isFollowed": true,
-      "followedCount": 1,
-      "home": {
-        "id": "29",
-        "abbr": "MEM",
-        "name": "Grizzlies",
-        "score": "104",
-        "homeAway": "home",
-        "winner": false,
-        "linescores": []
-      },
-      "away": {
-        "id": "24",
-        "abbr": "SAS",
-        "name": "Spurs",
-        "score": "123",
-        "homeAway": "away",
-        "winner": true,
-        "linescores": []
-      },
-      "highlights": [],
-      "glassesLine1": "NBA · SAS 123-104 MEM",
-      "glassesLine2": "FINAL 12/30",
-      "detailLines": [
-        "NBA · SAS 123-104 MEM",
-        "Status: FINAL 12/30",
-        "SAS: Spurs",
-        "MEM: Grizzlies"
+        "NBA · 凯尔特人 54-38 公牛",
+        "状态：进行中 第2节 4:27",
+        "客队：凯尔特人",
+        "主队：公牛"
       ]
     },
     {
@@ -257,14 +62,14 @@
       "leagueSlug": "nba",
       "state": "pre",
       "startTime": "2026-12-31T18:00:00Z",
-      "statusShort": "01/01 02:00",
-      "statusDetail": "01/01 02:00",
+      "statusShort": "明天 02:00",
+      "statusDetail": "明天 02:00",
       "isFollowed": true,
       "followedCount": 1,
       "home": {
         "id": "30",
-        "abbr": "CHA",
-        "name": "Hornets",
+        "abbr": "黄蜂",
+        "name": "黄蜂",
         "score": "",
         "homeAway": "home",
         "winner": false,
@@ -272,21 +77,21 @@
       },
       "away": {
         "id": "24",
-        "abbr": "SAS",
-        "name": "Spurs",
+        "abbr": "马刺",
+        "name": "马刺",
         "score": "",
         "homeAway": "away",
         "winner": false,
         "linescores": []
       },
       "highlights": [],
-      "glassesLine1": "NBA · SAS @ CHA",
-      "glassesLine2": "01/01 02:00",
+      "glassesLine1": "NBA · 马刺 @ 黄蜂",
+      "glassesLine2": "明天 02:00",
       "detailLines": [
-        "NBA · SAS @ CHA",
-        "Status: 01/01 02:00",
-        "SAS: Spurs",
-        "CHA: Hornets"
+        "NBA · 马刺 @ 黄蜂",
+        "状态：明天 02:00",
+        "客队：马刺",
+        "主队：黄蜂"
       ]
     },
     {
@@ -296,14 +101,14 @@
       "leagueSlug": "nfl",
       "state": "pre",
       "startTime": "2027-01-01T01:15:00Z",
-      "statusShort": "01/01 09:15",
-      "statusDetail": "01/01 09:15",
+      "statusShort": "明天 09:15",
+      "statusDetail": "明天 09:15",
       "isFollowed": true,
       "followedCount": 1,
       "home": {
         "id": "4",
-        "abbr": "CIN",
-        "name": "Bengals",
+        "abbr": "猛虎",
+        "name": "猛虎",
         "score": "0",
         "homeAway": "home",
         "winner": false,
@@ -311,27 +116,339 @@
       },
       "away": {
         "id": "33",
-        "abbr": "BAL",
-        "name": "Ravens",
+        "abbr": "乌鸦",
+        "name": "乌鸦",
         "score": "0",
         "homeAway": "away",
         "winner": false,
         "linescores": []
       },
       "highlights": [],
-      "glassesLine1": "NFL · BAL @ CIN",
-      "glassesLine2": "01/01 09:15",
+      "glassesLine1": "NFL · 乌鸦 @ 猛虎",
+      "glassesLine2": "明天 09:15",
       "detailLines": [
-        "NFL · BAL @ CIN",
-        "Status: 01/01 09:15",
-        "BAL: Ravens",
-        "CIN: Bengals"
+        "NFL · 乌鸦 @ 猛虎",
+        "状态：明天 09:15",
+        "客队：乌鸦",
+        "主队：猛虎"
+      ]
+    },
+    {
+      "id": "soccer:401879189",
+      "sport": "soccer",
+      "leagueTag": "英超",
+      "leagueSlug": "eng.1",
+      "state": "post",
+      "startTime": "2026-12-30T20:15:00Z",
+      "statusShort": "完赛",
+      "statusDetail": "完赛 12/31",
+      "isFollowed": true,
+      "followedCount": 1,
+      "home": {
+        "id": "373",
+        "abbr": "伊普斯维奇",
+        "name": "伊普斯维奇",
+        "score": "0",
+        "homeAway": "home",
+        "winner": false,
+        "linescores": []
+      },
+      "away": {
+        "id": "363",
+        "abbr": "切尔西",
+        "name": "切尔西",
+        "score": "4",
+        "homeAway": "away",
+        "winner": true,
+        "linescores": []
+      },
+      "highlights": [],
+      "glassesLine1": "英超 · 伊普斯维奇 0-4 切尔西",
+      "glassesLine2": "完赛 12/31",
+      "detailLines": [
+        "英超 · 伊普斯维奇 0-4 切尔西",
+        "状态：完赛 12/31",
+        "主队：伊普斯维奇",
+        "客队：切尔西"
+      ]
+    },
+    {
+      "id": "soccer:401879193",
+      "sport": "soccer",
+      "leagueTag": "英超",
+      "leagueSlug": "eng.1",
+      "state": "post",
+      "startTime": "2026-12-30T19:30:00Z",
+      "statusShort": "完赛",
+      "statusDetail": "完赛 12/31",
+      "isFollowed": true,
+      "followedCount": 1,
+      "home": {
+        "id": "384",
+        "abbr": "水晶宫",
+        "name": "水晶宫",
+        "score": "0",
+        "homeAway": "home",
+        "winner": false,
+        "linescores": []
+      },
+      "away": {
+        "id": "349",
+        "abbr": "伯恩茅斯",
+        "name": "伯恩茅斯",
+        "score": "2",
+        "homeAway": "away",
+        "winner": true,
+        "linescores": []
+      },
+      "highlights": [],
+      "glassesLine1": "英超 · 水晶宫 0-2 伯恩茅斯",
+      "glassesLine2": "完赛 12/31",
+      "detailLines": [
+        "英超 · 水晶宫 0-2 伯恩茅斯",
+        "状态：完赛 12/31",
+        "主队：水晶宫",
+        "客队：伯恩茅斯"
+      ]
+    },
+    {
+      "id": "soccer:401879191",
+      "sport": "soccer",
+      "leagueTag": "英超",
+      "leagueSlug": "eng.1",
+      "state": "post",
+      "startTime": "2026-12-30T19:30:00Z",
+      "statusShort": "完赛",
+      "statusDetail": "完赛 12/31",
+      "isFollowed": true,
+      "followedCount": 1,
+      "home": {
+        "id": "370",
+        "abbr": "富勒姆",
+        "name": "富勒姆",
+        "score": "1",
+        "homeAway": "home",
+        "winner": false,
+        "linescores": []
+      },
+      "away": {
+        "id": "359",
+        "abbr": "阿森纳",
+        "name": "阿森纳",
+        "score": "2",
+        "homeAway": "away",
+        "winner": true,
+        "linescores": []
+      },
+      "highlights": [],
+      "glassesLine1": "英超 · 富勒姆 1-2 阿森纳",
+      "glassesLine2": "完赛 12/31",
+      "detailLines": [
+        "英超 · 富勒姆 1-2 阿森纳",
+        "状态：完赛 12/31",
+        "主队：富勒姆",
+        "客队：阿森纳"
+      ]
+    },
+    {
+      "id": "soccer:401879188",
+      "sport": "soccer",
+      "leagueTag": "英超",
+      "leagueSlug": "eng.1",
+      "state": "post",
+      "startTime": "2026-12-30T19:30:00Z",
+      "statusShort": "完赛",
+      "statusDetail": "完赛 12/31",
+      "isFollowed": true,
+      "followedCount": 1,
+      "home": {
+        "id": "360",
+        "abbr": "曼联",
+        "name": "曼联",
+        "score": "2",
+        "homeAway": "home",
+        "winner": true,
+        "linescores": []
+      },
+      "away": {
+        "id": "366",
+        "abbr": "桑德兰",
+        "name": "桑德兰",
+        "score": "0",
+        "homeAway": "away",
+        "winner": false,
+        "linescores": []
+      },
+      "highlights": [],
+      "glassesLine1": "英超 · 曼联 2-0 桑德兰",
+      "glassesLine2": "完赛 12/31",
+      "detailLines": [
+        "英超 · 曼联 2-0 桑德兰",
+        "状态：完赛 12/31",
+        "主队：曼联",
+        "客队：桑德兰"
+      ]
+    },
+    {
+      "id": "nba:401910240",
+      "sport": "nba",
+      "leagueTag": "NBA",
+      "leagueSlug": "nba",
+      "state": "pre",
+      "startTime": "2027-01-02T02:30:00Z",
+      "statusShort": "01/02 10:30",
+      "statusDetail": "01/02 10:30",
+      "isFollowed": true,
+      "followedCount": 1,
+      "home": {
+        "id": "26",
+        "abbr": "爵士",
+        "name": "爵士",
+        "score": "",
+        "homeAway": "home",
+        "winner": false,
+        "linescores": []
+      },
+      "away": {
+        "id": "2",
+        "abbr": "凯尔特人",
+        "name": "凯尔特人",
+        "score": "",
+        "homeAway": "away",
+        "winner": false,
+        "linescores": []
+      },
+      "highlights": [],
+      "glassesLine1": "NBA · 凯尔特人 @ 爵士",
+      "glassesLine2": "01/02 10:30",
+      "detailLines": [
+        "NBA · 凯尔特人 @ 爵士",
+        "状态：01/02 10:30",
+        "客队：凯尔特人",
+        "主队：爵士"
+      ]
+    },
+    {
+      "id": "soccer:401879185",
+      "sport": "soccer",
+      "leagueTag": "英超",
+      "leagueSlug": "eng.1",
+      "state": "pre",
+      "startTime": "2027-01-02T15:00:00Z",
+      "statusShort": "01/02 23:00",
+      "statusDetail": "01/02 23:00",
+      "isFollowed": true,
+      "followedCount": 1,
+      "home": {
+        "id": "359",
+        "abbr": "阿森纳",
+        "name": "阿森纳",
+        "score": "",
+        "homeAway": "home",
+        "winner": false,
+        "linescores": []
+      },
+      "away": {
+        "id": "373",
+        "abbr": "伊普斯维奇",
+        "name": "伊普斯维奇",
+        "score": "",
+        "homeAway": "away",
+        "winner": false,
+        "linescores": []
+      },
+      "highlights": [],
+      "glassesLine1": "英超 · 阿森纳 vs 伊普斯维奇",
+      "glassesLine2": "01/02 23:00",
+      "detailLines": [
+        "英超 · 阿森纳 vs 伊普斯维奇",
+        "状态：01/02 23:00",
+        "主队：阿森纳",
+        "客队：伊普斯维奇"
+      ]
+    },
+    {
+      "id": "soccer:401879178",
+      "sport": "soccer",
+      "leagueTag": "英超",
+      "leagueSlug": "eng.1",
+      "state": "pre",
+      "startTime": "2027-01-02T15:00:00Z",
+      "statusShort": "01/02 23:00",
+      "statusDetail": "01/02 23:00",
+      "isFollowed": true,
+      "followedCount": 1,
+      "home": {
+        "id": "366",
+        "abbr": "桑德兰",
+        "name": "桑德兰",
+        "score": "",
+        "homeAway": "home",
+        "winner": false,
+        "linescores": []
+      },
+      "away": {
+        "id": "306",
+        "abbr": "赫尔城",
+        "name": "赫尔城",
+        "score": "",
+        "homeAway": "away",
+        "winner": false,
+        "linescores": []
+      },
+      "highlights": [],
+      "glassesLine1": "英超 · 桑德兰 vs 赫尔城",
+      "glassesLine2": "01/02 23:00",
+      "detailLines": [
+        "英超 · 桑德兰 vs 赫尔城",
+        "状态：01/02 23:00",
+        "主队：桑德兰",
+        "客队：赫尔城"
+      ]
+    },
+    {
+      "id": "soccer:401878729",
+      "sport": "soccer",
+      "leagueTag": "英超",
+      "leagueSlug": "eng.1",
+      "state": "pre",
+      "startTime": "2027-01-02T17:30:00Z",
+      "statusShort": "01/03 01:30",
+      "statusDetail": "01/03 01:30",
+      "isFollowed": true,
+      "followedCount": 1,
+      "home": {
+        "id": "349",
+        "abbr": "伯恩茅斯",
+        "name": "伯恩茅斯",
+        "score": "",
+        "homeAway": "home",
+        "winner": false,
+        "linescores": []
+      },
+      "away": {
+        "id": "362",
+        "abbr": "阿斯顿维拉",
+        "name": "阿斯顿维拉",
+        "score": "",
+        "homeAway": "away",
+        "winner": false,
+        "linescores": []
+      },
+      "highlights": [],
+      "glassesLine1": "英超 · 伯恩茅斯 vs 阿斯顿维拉",
+      "glassesLine2": "01/03 01:30",
+      "detailLines": [
+        "英超 · 伯恩茅斯 vs 阿斯顿维拉",
+        "状态：01/03 01:30",
+        "主队：伯恩茅斯",
+        "客队：阿斯顿维拉"
       ]
     },
     {
       "id": "soccer:401882754",
       "sport": "soccer",
-      "leagueTag": "LAL",
+      "leagueTag": "西甲",
       "leagueSlug": "esp.1",
       "state": "pre",
       "startTime": "2027-01-02T20:00:00Z",
@@ -341,8 +458,8 @@
       "followedCount": 1,
       "home": {
         "id": "88",
-        "abbr": "ESP",
-        "name": "Espanyol",
+        "abbr": "西班牙人",
+        "name": "西班牙人",
         "score": "",
         "homeAway": "home",
         "winner": false,
@@ -350,21 +467,21 @@
       },
       "away": {
         "id": "83",
-        "abbr": "BAR",
-        "name": "Barcelona",
+        "abbr": "巴塞罗那",
+        "name": "巴塞罗那",
         "score": "",
         "homeAway": "away",
         "winner": false,
         "linescores": []
       },
       "highlights": [],
-      "glassesLine1": "LAL · ESP vs BAR",
+      "glassesLine1": "西甲 · 西班牙人 vs 巴塞罗那",
       "glassesLine2": "01/03 04:00",
       "detailLines": [
-        "LAL · ESP vs BAR",
-        "Status: 01/03 04:00",
-        "ESP: Espanyol",
-        "BAR: Barcelona"
+        "西甲 · 西班牙人 vs 巴塞罗那",
+        "状态：01/03 04:00",
+        "主队：西班牙人",
+        "客队：巴塞罗那"
       ]
     },
     {
@@ -380,8 +497,8 @@
       "followedCount": 1,
       "home": {
         "id": "30",
-        "abbr": "JAX",
-        "name": "Jaguars",
+        "abbr": "美洲虎",
+        "name": "美洲虎",
         "score": "0",
         "homeAway": "home",
         "winner": false,
@@ -389,21 +506,60 @@
       },
       "away": {
         "id": "28",
-        "abbr": "WAS",
-        "name": "Commanders",
+        "abbr": "指挥官",
+        "name": "指挥官",
         "score": "0",
         "homeAway": "away",
         "winner": false,
         "linescores": []
       },
       "highlights": [],
-      "glassesLine1": "NFL · WAS @ JAX",
+      "glassesLine1": "NFL · 指挥官 @ 美洲虎",
       "glassesLine2": "01/03 05:30",
       "detailLines": [
-        "NFL · WAS @ JAX",
-        "Status: 01/03 05:30",
-        "WAS: Commanders",
-        "JAX: Jaguars"
+        "NFL · 指挥官 @ 美洲虎",
+        "状态：01/03 05:30",
+        "客队：指挥官",
+        "主队：美洲虎"
+      ]
+    },
+    {
+      "id": "soccer:401879183",
+      "sport": "soccer",
+      "leagueTag": "英超",
+      "leagueSlug": "eng.1",
+      "state": "pre",
+      "startTime": "2027-01-03T14:00:00Z",
+      "statusShort": "01/03 22:00",
+      "statusDetail": "01/03 22:00",
+      "isFollowed": true,
+      "followedCount": 1,
+      "home": {
+        "id": "363",
+        "abbr": "切尔西",
+        "name": "切尔西",
+        "score": "",
+        "homeAway": "home",
+        "winner": false,
+        "linescores": []
+      },
+      "away": {
+        "id": "361",
+        "abbr": "纽卡斯尔",
+        "name": "纽卡斯尔",
+        "score": "",
+        "homeAway": "away",
+        "winner": false,
+        "linescores": []
+      },
+      "highlights": [],
+      "glassesLine1": "英超 · 切尔西 vs 纽卡斯尔",
+      "glassesLine2": "01/03 22:00",
+      "detailLines": [
+        "英超 · 切尔西 vs 纽卡斯尔",
+        "状态：01/03 22:00",
+        "主队：切尔西",
+        "客队：纽卡斯尔"
       ]
     },
     {
@@ -419,8 +575,8 @@
       "followedCount": 1,
       "home": {
         "id": "29",
-        "abbr": "CAR",
-        "name": "Panthers",
+        "abbr": "黑豹",
+        "name": "黑豹",
         "score": "0",
         "homeAway": "home",
         "winner": false,
@@ -428,21 +584,21 @@
       },
       "away": {
         "id": "26",
-        "abbr": "SEA",
-        "name": "Seahawks",
+        "abbr": "海鹰",
+        "name": "海鹰",
         "score": "0",
         "homeAway": "away",
         "winner": false,
         "linescores": []
       },
       "highlights": [],
-      "glassesLine1": "NFL · SEA @ CAR",
+      "glassesLine1": "NFL · 海鹰 @ 黑豹",
       "glassesLine2": "01/04 02:00",
       "detailLines": [
-        "NFL · SEA @ CAR",
-        "Status: 01/04 02:00",
-        "SEA: Seahawks",
-        "CAR: Panthers"
+        "NFL · 海鹰 @ 黑豹",
+        "状态：01/04 02:00",
+        "客队：海鹰",
+        "主队：黑豹"
       ]
     },
     {
@@ -458,8 +614,8 @@
       "followedCount": 1,
       "home": {
         "id": "25",
-        "abbr": "SF",
-        "name": "49ers",
+        "abbr": "49人",
+        "name": "49人",
         "score": "0",
         "homeAway": "home",
         "winner": false,
@@ -467,27 +623,27 @@
       },
       "away": {
         "id": "21",
-        "abbr": "PHI",
-        "name": "Eagles",
+        "abbr": "老鹰",
+        "name": "老鹰",
         "score": "0",
         "homeAway": "away",
         "winner": false,
         "linescores": []
       },
       "highlights": [],
-      "glassesLine1": "NFL · PHI @ SF",
+      "glassesLine1": "NFL · 老鹰 @ 49人",
       "glassesLine2": "01/04 05:25",
       "detailLines": [
-        "NFL · PHI @ SF",
-        "Status: 01/04 05:25",
-        "PHI: Eagles",
-        "SF: 49ers"
+        "NFL · 老鹰 @ 49人",
+        "状态：01/04 05:25",
+        "客队：老鹰",
+        "主队：49人"
       ]
     },
     {
       "id": "soccer:401884691",
       "sport": "soccer",
-      "leagueTag": "BUN",
+      "leagueTag": "德甲",
       "leagueSlug": "ger.1",
       "state": "pre",
       "startTime": "2027-01-08T19:30:00Z",
@@ -497,8 +653,8 @@
       "followedCount": 1,
       "home": {
         "id": "124",
-        "abbr": "BVB",
-        "name": "Dortmund",
+        "abbr": "多特蒙德",
+        "name": "多特蒙德",
         "score": "",
         "homeAway": "home",
         "winner": false,
@@ -506,32 +662,32 @@
       },
       "away": {
         "id": "2950",
-        "abbr": "M05",
-        "name": "Mainz",
+        "abbr": "美因茨",
+        "name": "美因茨",
         "score": "",
         "homeAway": "away",
         "winner": false,
         "linescores": []
       },
       "highlights": [],
-      "glassesLine1": "BUN · BVB vs M05",
+      "glassesLine1": "德甲 · 多特蒙德 vs 美因茨",
       "glassesLine2": "01/09 03:30",
       "detailLines": [
-        "BUN · BVB vs M05",
-        "Status: 01/09 03:30",
-        "BVB: Dortmund",
-        "M05: Mainz"
+        "德甲 · 多特蒙德 vs 美因茨",
+        "状态：01/09 03:30",
+        "主队：多特蒙德",
+        "客队：美因茨"
       ]
     },
     {
-      "id": "f1:600057451:RACE",
+      "id": "f1:600057451:正赛",
       "sport": "f1",
       "leagueTag": "F1",
       "leagueSlug": "f1",
       "state": "post",
       "startTime": "2026-12-06T13:00:00Z",
-      "statusShort": "RACE FT",
-      "statusDetail": "RACE Final",
+      "statusShort": "正赛 完赛",
+      "statusDetail": "正赛 完赛",
       "isFollowed": true,
       "followedCount": 1,
       "highlights": [
@@ -542,9 +698,9 @@
         "5.NOR"
       ],
       "f1": {
-        "gpName": "Etihad Airways Abu Dhabi Grand Prix",
-        "gpShort": "ABU GP",
-        "sessionCode": "RACE",
+        "gpName": "F1 阿布扎比站",
+        "gpShort": "阿布扎比站",
+        "sessionCode": "正赛",
         "laps": 58,
         "drivers": [
           {
@@ -659,12 +815,12 @@
           }
         ]
       },
-      "glassesLine1": "F1 ABU GP · RACE FT",
+      "glassesLine1": "F1 阿布扎比站 · 正赛 完赛",
       "glassesLine2": "1.VER  2.PIA  3.ANT  4.RUS  5.NOR",
       "detailLines": [
-        "F1 · Etihad Airways Abu Dhabi Grand Prix",
-        "Session: RACE (58L)",
-        "--- Classification ---",
+        "F1 · 阿布扎比站",
+        "阶段：正赛 (58圈)",
+        "--- 车手排名 ---",
         "P 1 VER M. Verstappen",
         "P 2 PIA O. Piastri",
         "P 3 ANT K. Antonelli",
@@ -692,8 +848,8 @@
       "followedCount": 1,
       "home": {
         "id": "19",
-        "abbr": "LAD",
-        "name": "Dodgers",
+        "abbr": "道奇",
+        "name": "道奇",
         "score": "0",
         "homeAway": "home",
         "winner": false,
@@ -701,21 +857,21 @@
       },
       "away": {
         "id": "4",
-        "abbr": "CHW",
-        "name": "White Sox",
+        "abbr": "白袜",
+        "name": "白袜",
         "score": "0",
         "homeAway": "away",
         "winner": false,
         "linescores": []
       },
       "highlights": [],
-      "glassesLine1": "MLB · CHW @ LAD",
+      "glassesLine1": "MLB · 白袜 @ 道奇",
       "glassesLine2": "02/20 04:05",
       "detailLines": [
-        "MLB · CHW @ LAD",
-        "Status: 02/20 04:05",
-        "CHW: White Sox",
-        "LAD: Dodgers"
+        "MLB · 白袜 @ 道奇",
+        "状态：02/20 04:05",
+        "客队：白袜",
+        "主队：道奇"
       ]
     },
     {
@@ -731,8 +887,8 @@
       "followedCount": 1,
       "home": {
         "id": "30",
-        "abbr": "TB",
-        "name": "Rays",
+        "abbr": "光芒",
+        "name": "光芒",
         "score": "",
         "homeAway": "home",
         "winner": false,
@@ -740,32 +896,32 @@
       },
       "away": {
         "id": "2",
-        "abbr": "BOS",
-        "name": "Red Sox",
+        "abbr": "红袜",
+        "name": "红袜",
         "score": "",
         "homeAway": "away",
         "winner": false,
         "linescores": []
       },
       "highlights": [],
-      "glassesLine1": "MLB · BOS @ TB",
+      "glassesLine1": "MLB · 红袜 @ 光芒",
       "glassesLine2": "02/20 13:00",
       "detailLines": [
-        "MLB · BOS @ TB",
-        "Status: 02/20 13:00",
-        "BOS: Red Sox",
-        "TB: Rays"
+        "MLB · 红袜 @ 光芒",
+        "状态：02/20 13:00",
+        "客队：红袜",
+        "主队：光芒"
       ]
     }
   ],
   "scheduler": {
     "nba": {
       "sport": "nba",
-      "mode": "SLEEP",
-      "ttlSeconds": 21600,
-      "liveCount": 0,
-      "nextKickoff": "2026-12-31T01:00:00Z",
-      "lastScheduleSyncAt": "2026-12-30T12:44:51.284713Z",
+      "mode": "LIVE",
+      "ttlSeconds": 30,
+      "liveCount": 1,
+      "nextKickoff": "2026-12-31T18:00:00Z",
+      "lastScheduleSyncAt": "2026-12-31T01:59:28.241111Z",
       "upstreamCallsToday": 3
     },
     "soccer": {
@@ -773,8 +929,8 @@
       "mode": "SLEEP",
       "ttlSeconds": 21600,
       "liveCount": 0,
-      "nextKickoff": "2026-12-30T19:30:00Z",
-      "lastScheduleSyncAt": "2026-12-30T12:44:51.284713Z",
+      "nextKickoff": "2027-01-02T15:00:00Z",
+      "lastScheduleSyncAt": "2026-12-31T01:59:28.241111Z",
       "upstreamCallsToday": 7
     },
     "nfl": {
@@ -783,7 +939,7 @@
       "ttlSeconds": 21600,
       "liveCount": 0,
       "nextKickoff": "2027-01-01T01:15:00Z",
-      "lastScheduleSyncAt": "2026-12-30T12:44:51.284713Z",
+      "lastScheduleSyncAt": "2026-12-31T01:59:28.241111Z",
       "upstreamCallsToday": 5
     },
     "mlb": {
@@ -792,7 +948,7 @@
       "ttlSeconds": 43200,
       "liveCount": 0,
       "nextKickoff": "2027-02-19T20:05:00Z",
-      "lastScheduleSyncAt": "2026-12-30T12:44:51.284713Z",
+      "lastScheduleSyncAt": "2026-12-31T01:59:28.241111Z",
       "upstreamCallsToday": 3
     },
     "f1": {
@@ -801,7 +957,7 @@
       "ttlSeconds": 21600,
       "liveCount": 0,
       "nextKickoff": null,
-      "lastScheduleSyncAt": "2026-12-30T12:44:51.284713Z",
+      "lastScheduleSyncAt": "2026-12-31T01:59:28.241111Z",
       "upstreamCallsToday": 1
     }
   },
@@ -810,112 +966,112 @@
       {
         "id": "2",
         "sport": "nba",
-        "abbr": "BOS",
-        "name": "Boston Celtics",
+        "abbr": "凯尔特人",
+        "name": "波士顿凯尔特人",
         "leagueSlug": "nba",
         "enabled": true
       },
       {
         "id": "24",
         "sport": "nba",
-        "abbr": "SAS",
-        "name": "San Antonio Spurs",
+        "abbr": "马刺",
+        "name": "圣安东尼奥马刺",
         "leagueSlug": "nba",
         "enabled": true
       },
       {
         "id": "124",
         "sport": "soccer",
-        "abbr": "BVB",
-        "name": "Borussia Dortmund",
+        "abbr": "多特蒙德",
+        "name": "多特蒙德",
         "leagueSlug": "ger.1",
         "enabled": true
       },
       {
         "id": "359",
         "sport": "soccer",
-        "abbr": "ARS",
-        "name": "Arsenal",
+        "abbr": "阿森纳",
+        "name": "阿森纳",
         "leagueSlug": "eng.1",
         "enabled": true
       },
       {
         "id": "363",
         "sport": "soccer",
-        "abbr": "CHE",
-        "name": "Chelsea",
+        "abbr": "切尔西",
+        "name": "切尔西",
         "leagueSlug": "eng.1",
         "enabled": true
       },
       {
         "id": "349",
         "sport": "soccer",
-        "abbr": "BOU",
-        "name": "AFC Bournemouth",
+        "abbr": "伯恩茅斯",
+        "name": "伯恩茅斯",
         "leagueSlug": "eng.1",
         "enabled": true
       },
       {
         "id": "366",
         "sport": "soccer",
-        "abbr": "SUN",
-        "name": "Sunderland",
+        "abbr": "桑德兰",
+        "name": "桑德兰",
         "leagueSlug": "eng.1",
         "enabled": true
       },
       {
         "id": "83",
         "sport": "soccer",
-        "abbr": "BAR",
-        "name": "Barcelona",
+        "abbr": "巴塞罗那",
+        "name": "巴塞罗那",
         "leagueSlug": "esp.1",
         "enabled": true
       },
       {
         "id": "33",
         "sport": "nfl",
-        "abbr": "BAL",
-        "name": "Baltimore Ravens",
+        "abbr": "乌鸦",
+        "name": "巴尔的摩乌鸦",
         "leagueSlug": "nfl",
         "enabled": true
       },
       {
         "id": "26",
         "sport": "nfl",
-        "abbr": "SEA",
-        "name": "Seattle Seahawks",
+        "abbr": "海鹰",
+        "name": "西雅图海鹰",
         "leagueSlug": "nfl",
         "enabled": true
       },
       {
         "id": "25",
         "sport": "nfl",
-        "abbr": "SF",
-        "name": "San Francisco 49ers",
+        "abbr": "49人",
+        "name": "旧金山49人",
         "leagueSlug": "nfl",
         "enabled": true
       },
       {
         "id": "28",
         "sport": "nfl",
-        "abbr": "WAS",
-        "name": "Washington Commanders",
+        "abbr": "指挥官",
+        "name": "华盛顿指挥官",
         "leagueSlug": "nfl",
         "enabled": true
       },
       {
         "id": "2",
         "sport": "mlb",
-        "abbr": "BOS",
-        "name": "Boston Red Sox",
+        "abbr": "红袜",
+        "name": "波士顿红袜",
         "leagueSlug": "mlb",
         "enabled": true
       },
       {
         "id": "19",
         "sport": "mlb",
-        "abbr": "LAD",
-        "name": "Los Angeles Dodgers",
+        "abbr": "道奇",
+        "name": "洛杉矶道奇",
         "leagueSlug": "mlb",
         "enabled": true
       }

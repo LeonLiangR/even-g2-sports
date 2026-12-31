@@ -126,7 +126,7 @@ async function bootstrap(): Promise<void> {
   }
 
   const refresh = async (forceRefresh = false): Promise<void> => {
-    ui.setState({ loading: true, statusMsg: 'SYNCING' })
+    ui.setState({ loading: true, statusMsg: '同步中' })
     const result = await fetchSportsFeed({
       workerUrl,
       mode: fetchMode,
@@ -135,8 +135,7 @@ async function bootstrap(): Promise<void> {
     })
     lastFetchAt = Date.now()
 
-    // If Worker returned its persisted watchlist (from KV), keep phone UI in sync
-    if (result.sourceLabel === 'WORKER' && result.payload.watchlist) {
+    if (result.sourceLabel === '云端同步' && result.payload.watchlist) {
       watchlist = sanitizeWatchlist(result.payload.watchlist)
       void writeStored(bridge, STORAGE_KEY_WATCHLIST, JSON.stringify(watchlist))
     }
@@ -178,14 +177,14 @@ async function bootstrap(): Promise<void> {
       watchlist = sanitizeWatchlist(nextWatchlist)
       await writeStored(bridge, STORAGE_KEY_WATCHLIST, JSON.stringify(watchlist))
       clearDirectEspnCache()
-      ui.setState({ watchlist, saveStatusMsg: 'Saving...' })
+      ui.setState({ watchlist, saveStatusMsg: '正在同步至云端...' })
 
       const sync = await pushWatchlistToWorker(workerUrl, watchlist)
       const msg = sync.ok
         ? sync.persistedToKv
-          ? 'Synced to Worker KV (widget updates in <= 60s)'
-          : 'Synced to Worker memory (bind KV to persist)'
-        : sync.error || 'Saved locally'
+          ? '已同步至 Cloudflare KV（小组件 60 秒内自动更新）'
+          : '已同步至 Worker 内存（绑定 KV 可永久保存）'
+        : sync.error || '已保存在本地'
 
       ui.setState({ saveStatusMsg: msg })
       await refresh(true)
@@ -201,7 +200,7 @@ async function bootstrap(): Promise<void> {
     watchlist,
     glassesConnected: Boolean(bridge),
     loading: true,
-    statusMsg: 'SYNCING',
+    statusMsg: '同步中',
   })
 
   if (bridge) {

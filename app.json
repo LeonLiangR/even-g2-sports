@@ -1,8 +1,8 @@
 {
   "package_id": "com.leon.livesports",
   "edition": "202601",
-  "name": "Live Scores",
-  "version": "1.0.0",
+  "name": "实时比分",
+  "version": "1.0.1",
   "min_sdk_version": "0.0.16",
   "entrypoint": "index.html",
   "permissions": [
@@ -10,7 +10,7 @@
       "name": "network",
       "desc": "Fetch live sports scores from your Cloudflare Worker and ESPN fallback.",
       "whitelist": [
-        "https://even-g2-sports.YOUR_SUBDOMAIN.workers.dev",
+        "https://even-g2-sports.leonliang0316.workers.dev",
         "https://site.api.espn.com"
       ]
     }
