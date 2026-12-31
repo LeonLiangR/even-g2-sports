@@ -949,7 +949,7 @@ export async function fetchMatchDetail(
   const { left: lStat, right: rStat } = getTeamBoxStats(data, leftId, rightId)
 
   // ── 1. NBA Rich Detail (Page 1: Team Stats | Page 2: Top Players Box Score) ──
-  if (sport === 'nba') {
+  if (sport === 'nba' && st !== 'pre') {
     if (lStat.size && rStat.size) {
       lines.push(`--- 球队统计（${lZh} / ${rZh}）---`)
       const fgL = lStat.get('fieldGoalPct')
@@ -1032,7 +1032,7 @@ export async function fetchMatchDetail(
   }
 
   // ── 2. Soccer Rich Detail (Page 1: Match Stats + Top Goals | Page 2: Remaining Goals + Formations) ──
-  if (sport === 'soccer') {
+  if (sport === 'soccer' && st !== 'pre') {
     if (lStat.size && rStat.size) {
       lines.push(`--- 比赛数据（${lZh} / ${rZh}）---`)
       const posL = lStat.get('possessionPct')
@@ -1108,7 +1108,7 @@ export async function fetchMatchDetail(
   }
 
   // ── 3. NFL Rich Detail (Team Yards/Turnovers + Scoring Plays or Pre-game Leaders) ──
-  if (sport === 'nfl') {
+  if (sport === 'nfl' && st !== 'pre') {
     if (lStat.size && rStat.size) {
       lines.push(`--- 球队统计（${lZh} / ${rZh}）---`)
       const totL = lStat.get('totalYards')
