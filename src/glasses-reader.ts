@@ -128,6 +128,7 @@ export class G2SportsReader {
   private detailPages: string[] = []
   private detailPageIndex = 0
   private detailMatchId: string | null = null
+  private detailLoading = false
   private enrichedDetailCache = new Map<string, string[]>()
 
   private started = false
@@ -212,20 +213,39 @@ export class G2SportsReader {
     return CHANNELS.find((c) => c.key === this.filter) ?? CHANNELS[0]
   }
 
+  private formatSectionHeader(raw: string): string {
+    const inner = raw.replace(/^-+\s*/, '').replace(/\s*-+$/, '').trim()
+    if (!inner) return getDividerRule()
+    return pxTruncate(`── ${inner} ──`, BODY_WIDTH)
+  }
+
   private prepareDetailPages(item: MatchItem, extraLines?: string[], resetPage = true): void {
     const rawLines = extraLines && extraLines.length ? extraLines : item.detailLines
-    const wrapped: string[] = []
+    const sections: string[][] = [[]]
+
     for (const line of rawLines) {
-      if (line.startsWith('---')) {
-        wrapped.push(getDividerRule())
+      if (line === '===PAGE===') {
+        if (sections[sections.length - 1].length > 0) {
+          sections.push([])
+        }
+        continue
+      }
+      const curSec = sections[sections.length - 1]
+      if (line === '---') {
+        curSec.push(getDividerRule())
+      } else if (line.startsWith('---')) {
+        curSec.push(this.formatSectionHeader(line))
       } else {
-        wrapped.push(...wrapLines(line, BODY_WIDTH))
+        curSec.push(...wrapLines(line, BODY_WIDTH))
       }
     }
 
     const pages: string[] = []
-    for (let i = 0; i < wrapped.length; i += BODY_MAX_LINES) {
-      pages.push(wrapped.slice(i, i + BODY_MAX_LINES).join('\n'))
+    for (const sec of sections) {
+      if (!sec.length) continue
+      for (let i = 0; i < sec.length; i += BODY_MAX_LINES) {
+        pages.push(sec.slice(i, i + BODY_MAX_LINES).join('\n'))
+      }
     }
 
     this.detailPages = pages.length ? pages : [item.glassesLine1]
@@ -243,18 +263,36 @@ export class G2SportsReader {
     this.ensureSelectedVisible(items)
     this.screen = 'detail'
     this.detailMatchId = item.id
-    this.prepareDetailPages(item, this.enrichedDetailCache.get(item.id), true)
+    const cached = this.enrichedDetailCache.get(item.id)
+    this.detailLoading = !cached && item.sport !== 'f1'
+    this.prepareDetailPages(item, cached, true)
     this.enqueueRender(() => this.upgradeCurrentView())
 
-    // Fetch enriched live box score / scoring timeline in background
-    void this.onFetchDetail(item).then((lines) => {
-      if (!lines || !lines.length) return
-      this.enrichedDetailCache.set(item.id, lines)
-      if (this.screen === 'detail' && this.detailMatchId === item.id) {
-        this.prepareDetailPages(item, lines, false)
-        this.enqueueRender(() => this.upgradeCurrentView())
-      }
-    })
+    // Always refresh live detail when live, or fetch once when not cached
+    if (!cached || item.state === 'in') {
+      void this.onFetchDetail(item)
+        .then((lines) => {
+          if (this.detailMatchId !== item.id) return
+          this.detailLoading = false
+          if (lines && lines.length) {
+            this.enrichedDetailCache.set(item.id, lines)
+            if (this.screen === 'detail') {
+              this.prepareDetailPages(item, lines, false)
+              this.enqueueRender(() => this.upgradeCurrentView())
+            }
+          } else if (this.screen === 'detail') {
+            this.enqueueRender(() => this.upgradeCurrentView())
+          }
+        })
+        .catch(() => {
+          if (this.detailMatchId === item.id) {
+            this.detailLoading = false
+            if (this.screen === 'detail') {
+              this.enqueueRender(() => this.upgradeCurrentView())
+            }
+          }
+        })
+    }
   }
 
   private computeVisibleEnd(items: MatchItem[], start: number): number {
@@ -422,8 +460,9 @@ export class G2SportsReader {
     const cur = items[idx]
 
     if (this.screen === 'detail') {
-      const pageHint =
-        this.detailPages.length > 1
+      const pageHint = this.detailLoading
+        ? '加载详细数据...'
+        : this.detailPages.length > 1
           ? `第${this.detailPageIndex + 1}/${this.detailPages.length}页 · 滑翻页`
           : '轻点下场 · 双击返回'
       const header = pxTruncate(

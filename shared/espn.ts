@@ -235,6 +235,49 @@ function cleanLiveShortDetail(sport: SportKey, statusObj: any, fallbackTime: str
   return '进行中'
 }
 
+function translateNflLeaderSummary(rawVal: string, rawCat: string): string {
+  const clean = rawVal.replace(/,/g, '').trim()
+  const yds = clean.match(/(\d+)\s*YDS/i)?.[1]
+  const td = clean.match(/(\d+)\s*TD/i)?.[1]
+  const ints = clean.match(/(\d+)\s*INT/i)?.[1]
+  const rec = clean.match(/(\d+)\s*REC/i)?.[1]
+  const car = clean.match(/(\d+)\s*CAR/i)?.[1]
+
+  const isPass = /pass/i.test(rawCat) || /\d+\/\d+/.test(clean)
+  const isRush = /rush/i.test(rawCat) || Boolean(car)
+  const isRec = /rec/i.test(rawCat) || Boolean(rec)
+
+  const parts: string[] = []
+  if (isPass) parts.push('传球')
+  else if (isRush) parts.push('冲球')
+  else if (isRec) parts.push('接球')
+
+  if (yds) parts.push(`${yds}码`)
+  if (td) parts.push(`${td}达阵`)
+  if (ints && isPass) parts.push(`${ints}抄截`)
+  if (parts.length >= 2) return parts.join(' ')
+  return clean.slice(0, 28)
+}
+
+function translateSoccerEventNote(rawType: string, rawText: string): { kind: string; note: string } {
+  const t = `${rawType} ${rawText}`.toLowerCase()
+  if (/red card/i.test(t)) return { kind: '红牌', note: '红牌' }
+  if (/own goal/i.test(t)) return { kind: '进球', note: '乌龙' }
+  if (/penalty/i.test(t)) return { kind: '进球', note: '点球' }
+  if (/header/i.test(t)) return { kind: '进球', note: '头球' }
+  if (/free[- ]?kick/i.test(t)) return { kind: '进球', note: '任意球' }
+  return { kind: '进球', note: '' }
+}
+
+function cleanSoccerPlayerName(rawText: string, participantName?: string): string {
+  if (participantName && participantName.trim()) return participantName.trim()
+  return rawText
+    .replace(/\b(Goal|Own Goal|Penalty|Scored|Header|Free[- ]?kick|Red Card|Yellow Card|Second Yellow)\b/gi, '')
+    .replace(/[-–—·:,()]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
 function extractHighlights(sport: SportKey, comp: any): string[] {
   const out: string[] = []
 
@@ -287,13 +330,14 @@ function extractHighlights(sport: SportKey, comp: any): string[] {
       const shortName = String(top?.athlete?.shortName ?? top?.athlete?.displayName ?? '').trim()
       const last = shortName.split(' ').slice(-1)[0] || shortName
       const val = String(top?.displayValue ?? '').trim()
-      const cat = String(primary?.shortDisplayName ?? '').trim()
+      const cat = String(primary?.shortDisplayName ?? primary?.name ?? '').trim()
       if (last && val) {
         if (sport === 'nba') {
           out.push(`${last} ${val}分`)
+        } else if (sport === 'nfl') {
+          out.push(`${last} ${translateNflLeaderSummary(val, cat)}`)
         } else {
-          const catZh = cat === 'YDS' ? '码' : cat === 'TD' ? '达阵' : cat
-          out.push(`${last} ${val}${catZh}`.trim())
+          out.push(`${last} ${val}`.trim())
         }
       }
     }
@@ -343,20 +387,35 @@ export function buildMatchFormatting(item: MatchItem, tzOffsetMinutes: number, n
     const line2 = top3 || item.statusDetail || gpName
 
     const detailLines: string[] = [
-      `F1 · ${gpShort}`,
-      `阶段：${sessionCode} · ${item.statusShort}${laps ? ` (${laps}圈)` : ''}`,
-      `时间：${formatShortTime(item.startTime, tzOffsetMinutes, nowMs)}`,
+      `F1 · ${gpShort} · ${sessionCode}${laps ? ` (${laps}圈)` : ''}`,
+      `状态：${item.statusShort}  开赛：${formatShortTime(item.startTime, tzOffsetMinutes, nowMs)}`,
     ]
     if (drivers.length) {
-      detailLines.push('--- 车手排名 ---')
-      for (let i = 0; i < drivers.length; i += 2) {
-        const left = drivers[i]
-        const right = drivers[i + 1]
-        const lStr = `P${String(left.pos).padStart(2, ' ')} ${left.code} ${left.name.split(' ').slice(-1)[0].slice(0, 9).padEnd(9, ' ')}`
+      detailLines.push('--- 车手排名 (P1-P12) ---')
+      const page1Drivers = drivers.slice(0, 12)
+      for (let i = 0; i < page1Drivers.length; i += 2) {
+        const left = page1Drivers[i]
+        const right = page1Drivers[i + 1]
+        const lStr = `P${String(left.pos).padStart(2, '0')} ${left.code} ${left.name.split(' ').slice(-1)[0].slice(0, 9).padEnd(9, ' ')}`
         const rStr = right
-          ? `  P${String(right.pos).padStart(2, ' ')} ${right.code} ${right.name.split(' ').slice(-1)[0].slice(0, 9)}`
+          ? `  P${String(right.pos).padStart(2, '0')} ${right.code} ${right.name.split(' ').slice(-1)[0].slice(0, 9)}`
           : ''
         detailLines.push((lStr + rStr).trimEnd())
+      }
+      const page2Drivers = drivers.slice(12)
+      if (page2Drivers.length) {
+        detailLines.push('===PAGE===')
+        detailLines.push(`F1 · ${gpShort} · 车手排名 (P13-P${drivers.length})`)
+        detailLines.push('---')
+        for (let i = 0; i < page2Drivers.length; i += 2) {
+          const left = page2Drivers[i]
+          const right = page2Drivers[i + 1]
+          const lStr = `P${String(left.pos).padStart(2, '0')} ${left.code} ${left.name.split(' ').slice(-1)[0].slice(0, 9).padEnd(9, ' ')}`
+          const rStr = right
+            ? `  P${String(right.pos).padStart(2, '0')} ${right.code} ${right.name.split(' ').slice(-1)[0].slice(0, 9)}`
+            : ''
+          detailLines.push((lStr + rStr).trimEnd())
+        }
       }
     } else if (item.highlights.length) {
       detailLines.push(...item.highlights)
@@ -781,6 +840,41 @@ export async function fetchSportSchedule(
   }
 }
 
+function getStatMap(teamBlock: any): Map<string, string> {
+  const map = new Map<string, string>()
+  const stats = Array.isArray(teamBlock?.statistics) ? teamBlock.statistics : []
+  for (const s of stats) {
+    if (s?.name && s?.displayValue !== undefined) {
+      map.set(String(s.name), String(s.displayValue))
+    }
+  }
+  return map
+}
+
+function getTeamBoxStats(data: any, leftId: string, rightId: string): { left: Map<string, string>; right: Map<string, string> } {
+  const teams: any[] = Array.isArray(data?.boxscore?.teams) ? data.boxscore.teams : []
+  const lTeam = teams.find((t) => String(t?.team?.id ?? '') === leftId)
+  const rTeam = teams.find((t) => String(t?.team?.id ?? '') === rightId)
+  return { left: getStatMap(lTeam), right: getStatMap(rTeam) }
+}
+
+function formatPct(raw?: string): string {
+  if (!raw) return '-'
+  const n = Number(raw)
+  if (!Number.isFinite(n)) return raw.includes('%') ? raw : `${raw}%`
+  if (n > 0 && n <= 1) return `${Math.round(n * 100)}%`
+  return `${Math.round(n)}%`
+}
+
+function formatRecordZh(sport: SportKey, rawRec?: string): string {
+  if (!rawRec) return ''
+  if (sport === 'soccer') {
+    const m = rawRec.match(/^(\d+)-(\d+)-(\d+)$/)
+    if (m) return `${m[1]}胜${m[2]}平${m[3]}负`
+  }
+  return rawRec
+}
+
 export async function fetchMatchDetail(
   sport: SportKey,
   leagueSlug: string,
@@ -793,63 +887,268 @@ export async function fetchMatchDetail(
   const highlights: string[] = []
 
   const headerComp = data?.header?.competitions?.[0]
-  if (headerComp && sport !== 'f1') {
-    const comps = headerComp.competitors ?? []
-    const st = mapState(headerComp?.status?.type?.state, headerComp?.status?.type?.completed)
-    const fallbackT = formatShortTime(String(headerComp?.date ?? ''), tzOffsetMinutes, Date.now())
-    const statusZh = cleanLiveShortDetail(sport, headerComp?.status, fallbackT, st)
-    if (comps.length >= 2) {
-      const h = comps.find((c: any) => c.homeAway === 'home') ?? comps[0]
-      const a = comps.find((c: any) => c.homeAway === 'away') ?? comps[1]
-      const left = sport === 'soccer' ? h : a
-      const right = sport === 'soccer' ? a : h
-      const lZh = resolveTeamZhName(
-        sport,
-        String(left?.id ?? left?.team?.id ?? ''),
-        left?.team?.shortDisplayName || left?.team?.displayName,
-        left?.team?.abbreviation,
-      )
-      const rZh = resolveTeamZhName(
-        sport,
-        String(right?.id ?? right?.team?.id ?? ''),
-        right?.team?.shortDisplayName || right?.team?.displayName,
-        right?.team?.abbreviation,
-      )
-      const sep = sport === 'soccer' ? 'vs' : '@'
-      const matchup = st === 'pre' ? `${lZh} ${sep} ${rZh}` : `${lZh} ${readScore(left?.score)}-${readScore(right?.score)} ${rZh}`
-      lines.push(`${toLeagueTag(sport, leagueSlug)} · ${matchup}`)
-      lines.push(`状态：${st === 'in' ? `进行中 ${statusZh}` : statusZh}`)
+  if (!headerComp || sport === 'f1') {
+    return { lines, highlights }
+  }
+
+  const comps: any[] = Array.isArray(headerComp.competitors) ? headerComp.competitors : []
+  if (comps.length < 2) return { lines, highlights }
+
+  const st = mapState(headerComp?.status?.type?.state, headerComp?.status?.type?.completed)
+  const startIso = String(headerComp?.date ?? '')
+  const fallbackT = formatShortTime(startIso, tzOffsetMinutes, Date.now())
+  const statusShort = cleanLiveShortDetail(sport, headerComp?.status, fallbackT, st)
+  const statusDisplay =
+    st === 'in'
+      ? `进行中 ${statusShort}`
+      : st === 'post'
+        ? `${statusShort} ${formatShortDate(startIso, tzOffsetMinutes)}`.trim()
+        : statusShort
+
+  const rawHome = comps.find((c) => c.homeAway === 'home') ?? comps[0]
+  const rawAway = comps.find((c) => c.homeAway === 'away') ?? comps[1]
+  const left = sport === 'soccer' ? rawHome : rawAway
+  const right = sport === 'soccer' ? rawAway : rawHome
+  const sep = sport === 'soccer' ? 'vs' : '@'
+
+  const leftId = String(left?.id ?? left?.team?.id ?? '')
+  const rightId = String(right?.id ?? right?.team?.id ?? '')
+  const lZh = resolveTeamZhName(sport, leftId, left?.team?.shortDisplayName || left?.team?.displayName, left?.team?.abbreviation)
+  const rZh = resolveTeamZhName(sport, rightId, right?.team?.shortDisplayName || right?.team?.displayName, right?.team?.abbreviation)
+  const lScore = readScore(left?.score)
+  const rScore = readScore(right?.score)
+
+  const matchup = st === 'pre' ? `${lZh} ${sep} ${rZh}` : `${lZh} ${lScore || '0'}-${rScore || '0'} ${rZh}`
+  const lRec = formatRecordZh(sport, left?.record?.[0]?.summary)
+  const rRec = formatRecordZh(sport, right?.record?.[0]?.summary)
+
+  // Header overview (always top of Page 1)
+  lines.push(`${matchup}   ${statusDisplay}`)
+  if (lRec || rRec) {
+    const lTag = sport === 'soccer' ? '主' : '客'
+    const rTag = sport === 'soccer' ? '客' : '主'
+    lines.push(`${lTag} ${lZh}${lRec ? `(${lRec})` : ''}  ${rTag} ${rZh}${rRec ? `(${rRec})` : ''}`)
+  }
+
+  // Linescores (NBA / NFL / MLB)
+  const lLs = extractLinescores(left)
+  const rLs = extractLinescores(right)
+  if ((sport === 'nba' || sport === 'nfl') && lLs.length && rLs.length) {
+    const n = Math.min(lLs.length, rLs.length, 5)
+    const qs: string[] = []
+    for (let i = 0; i < n; i++) {
+      const qLabel = i < 4 ? `Q${i + 1}` : `OT${i - 3}`
+      qs.push(`${qLabel} ${lLs[i]}-${rLs[i]}`)
+    }
+    lines.push(`各节  ${qs.join('  ')}`)
+  } else if (sport === 'mlb' && lLs.length && rLs.length) {
+    lines.push(`${lZh}：${lLs.join(' ')}`)
+    lines.push(`${rZh}：${rLs.join(' ')}`)
+  }
+
+  const { left: lStat, right: rStat } = getTeamBoxStats(data, leftId, rightId)
+
+  // ── 1. NBA Rich Detail (Page 1: Team Stats | Page 2: Top Players Box Score) ──
+  if (sport === 'nba') {
+    if (lStat.size && rStat.size) {
+      lines.push(`--- 球队统计（${lZh} / ${rZh}）---`)
+      const fgL = lStat.get('fieldGoalPct')
+      const fgR = rStat.get('fieldGoalPct')
+      const tpL = lStat.get('threePointFieldGoalPct')
+      const tpR = rStat.get('threePointFieldGoalPct')
+      if (fgL && fgR) {
+        lines.push(`命中 ${formatPct(fgL)}-${formatPct(fgR)}   三分 ${formatPct(tpL)}-${formatPct(tpR)}`)
+      }
+      const ftL = lStat.get('freeThrowPct')
+      const ftR = rStat.get('freeThrowPct')
+      const rebL = lStat.get('totalRebounds')
+      const rebR = rStat.get('totalRebounds')
+      if (rebL && rebR) {
+        lines.push(`罚球 ${formatPct(ftL)}-${formatPct(ftR)}   篮板 ${rebL}-${rebR}`)
+      }
+      const astL = lStat.get('assists')
+      const astR = rStat.get('assists')
+      const toL = lStat.get('turnovers')
+      const toR = rStat.get('turnovers')
+      if (astL && astR) {
+        lines.push(`助攻 ${astL}-${astR}   失误 ${toL ?? '-'}-${toR ?? '-'}`)
+      }
+      const stlL = lStat.get('steals')
+      const stlR = rStat.get('steals')
+      const blkL = lStat.get('blocks')
+      const blkR = rStat.get('blocks')
+      const paintL = lStat.get('pointsInPaint')
+      const paintR = rStat.get('pointsInPaint')
+      if (stlL && blkL) {
+        const extra = paintL && paintR ? `   内线 ${paintL}-${paintR}` : ''
+        lines.push(`抢断 ${stlL}-${stlR}   盖帽 ${blkL}-${blkR}${extra}`)
+      }
+    }
+
+    // Page 2: Top 3 players from each team (PTS / REB / AST / FG)
+    const playerBlocks: any[] = Array.isArray(data?.boxscore?.players) ? data.boxscore.players : []
+    if (playerBlocks.length) {
+      const orderedIds = [leftId, rightId]
+      const page2: string[] = []
+      for (const tid of orderedIds) {
+        const block = playerBlocks.find((b) => String(b?.team?.id ?? '') === tid)
+        const statGroup = block?.statistics?.[0]
+        if (!statGroup || !Array.isArray(statGroup.athletes)) continue
+        const labels: string[] = Array.isArray(statGroup.labels) ? statGroup.labels : []
+        const iPts = labels.indexOf('PTS')
+        const iReb = labels.indexOf('REB')
+        const iAst = labels.indexOf('AST')
+        const iFg = labels.indexOf('FG')
+        if (iPts < 0) continue
+
+        const ranked = statGroup.athletes
+          .filter((a: any) => Array.isArray(a?.stats) && a.stats.length > iPts && a.stats[iPts] !== '--')
+          .map((a: any) => ({
+            name: String(a?.athlete?.shortName ?? a?.athlete?.displayName ?? '').trim(),
+            pts: Number(a.stats[iPts]) || 0,
+            reb: iReb >= 0 ? a.stats[iReb] : '0',
+            ast: iAst >= 0 ? a.stats[iAst] : '0',
+            fg: iFg >= 0 ? a.stats[iFg] : '',
+          }))
+          .sort((a: any, b: any) => b.pts - a.pts)
+          .slice(0, 3)
+
+        if (ranked.length) {
+          if (page2.length) page2.push('---')
+          const teamLabel = tid === leftId ? lZh : rZh
+          page2.push(`${teamLabel} 主要球员`)
+          for (const p of ranked) {
+            const row = `${p.name}  ${p.pts}分 ${p.reb}板 ${p.ast}助${p.fg ? `  ${p.fg}` : ''}`
+            page2.push(row)
+            highlights.push(`${teamLabel} ${p.name} ${p.pts}分`)
+          }
+        }
+      }
+      if (page2.length) {
+        lines.push('===PAGE===')
+        lines.push(...page2)
+      }
     }
   }
 
-  // Soccer key events
-  if (sport === 'soccer' && Array.isArray(data?.keyEvents)) {
-    const keyEvents = data.keyEvents.filter(
-      (k: any) => k?.scoringPlay || /goal|red card/i.test(String(k?.type?.text ?? '')),
-    )
+  // ── 2. Soccer Rich Detail (Page 1: Match Stats + Top Goals | Page 2: Remaining Goals + Formations) ──
+  if (sport === 'soccer') {
+    if (lStat.size && rStat.size) {
+      lines.push(`--- 比赛数据（${lZh} / ${rZh}）---`)
+      const posL = lStat.get('possessionPct')
+      const posR = rStat.get('possessionPct')
+      const shL = lStat.get('totalShots')
+      const shR = rStat.get('totalShots')
+      const sotL = lStat.get('shotsOnTarget')
+      const sotR = rStat.get('shotsOnTarget')
+      if (posL && posR) {
+        const shotsPart = shL && shR ? `  射门 ${shL}-${shR}` : ''
+        const sotPart = sotL && sotR ? `(射正${sotL}-${sotR})` : ''
+        lines.push(`控球 ${Math.round(Number(posL))}%-${Math.round(Number(posR))}%${shotsPart}${sotPart}`)
+      }
+      const corL = lStat.get('wonCorners')
+      const corR = rStat.get('wonCorners')
+      const savL = lStat.get('saves')
+      const savR = rStat.get('saves')
+      const ycL = lStat.get('yellowCards')
+      const ycR = rStat.get('yellowCards')
+      const rcL = lStat.get('redCards')
+      const rcR = rStat.get('redCards')
+      const stats2: string[] = []
+      if (corL && corR) stats2.push(`角球 ${corL}-${corR}`)
+      if (savL && savR) stats2.push(`扑救 ${savL}-${savR}`)
+      if (ycL && ycR) stats2.push(`黄牌 ${ycL}-${ycR}`)
+      if ((rcL && rcL !== '0') || (rcR && rcR !== '0')) stats2.push(`红牌 ${rcL ?? 0}-${rcR ?? 0}`)
+      if (stats2.length) lines.push(stats2.join('  '))
+
+      const passL = lStat.get('passPct')
+      const passR = rStat.get('passPct')
+      const foulL = lStat.get('foulsCommitted')
+      const foulR = rStat.get('foulsCommitted')
+      const offL = lStat.get('offsides')
+      const offR = rStat.get('offsides')
+      const stats3: string[] = []
+      if (passL && passR) stats3.push(`传球 ${formatPct(passL)}-${formatPct(passR)}`)
+      if (foulL && foulR) stats3.push(`犯规 ${foulL}-${foulR}`)
+      if (offL && offR) stats3.push(`越位 ${offL}-${offR}`)
+      if (stats3.length) lines.push(stats3.join('  '))
+    }
+
+    // Goals & Red Cards with exact team attribution
+    const keyEvents: any[] = Array.isArray(data?.keyEvents)
+      ? data.keyEvents.filter((k: any) => k?.scoringPlay || /red card/i.test(String(k?.type?.text ?? '')))
+      : []
     if (keyEvents.length) {
-      lines.push('--- 关键事件 ---')
-      for (const ke of keyEvents.slice(0, 8)) {
-        const clk = ke?.clock?.displayValue ?? ''
-        const isRed = /red card/i.test(String(ke?.type?.text ?? ''))
-        const who = ke?.participants?.[0]?.athlete?.shortName || ke?.shortText || ke?.text || ''
-        const tag = isRed ? '红牌' : ke?.scoringPlay ? '进球' : ''
-        const row = `${clk ? `${clk} ` : ''}${tag ? `[${tag}] ` : ''}${String(who).replace(/\s+/g, ' ').trim()}`.slice(0, 44)
+      lines.push('--- 进球与红牌 ---')
+      for (const ke of keyEvents.slice(0, 10)) {
+        const clk = String(ke?.clock?.displayValue ?? '').trim()
+        const evTeamId = String(ke?.team?.id ?? '')
+        const evTeamZh = evTeamId === leftId ? lZh : evTeamId === rightId ? rZh : ''
+        const { kind, note } = translateSoccerEventNote(String(ke?.type?.text ?? ''), String(ke?.shortText ?? ''))
+        const who = cleanSoccerPlayerName(
+          String(ke?.shortText ?? ke?.text ?? ''),
+          ke?.participants?.[0]?.athlete?.shortName,
+        )
+        const suffix = kind === '红牌' ? ' [红牌]' : note ? ` (${note})` : ''
+        const row = `${clk ? `${clk} ` : ''}${evTeamZh ? `${evTeamZh} · ` : ''}${who}${suffix}`.trim()
         if (row) {
           lines.push(row)
           highlights.push(row)
         }
       }
     }
+
+    // Formations if available
+    const rosters: any[] = Array.isArray(data?.rosters) ? data.rosters : []
+    const hForm = rosters.find((r) => r?.homeAway === 'home')?.formation
+    const aForm = rosters.find((r) => r?.homeAway === 'away')?.formation
+    if (hForm || aForm) {
+      lines.push(`阵型：${lZh} ${hForm || '-'}  /  ${rZh} ${aForm || '-'}`)
+    }
   }
 
-  // Ball sports top performers
-  if (sport !== 'f1' && Array.isArray(data?.leaders) && data.leaders.length) {
-    lines.push('--- 数据领先 ---')
+  // ── 3. NFL Rich Detail (Team Yards/Turnovers + Scoring Plays or Pre-game Leaders) ──
+  if (sport === 'nfl') {
+    if (lStat.size && rStat.size) {
+      lines.push(`--- 球队统计（${lZh} / ${rZh}）---`)
+      const totL = lStat.get('totalYards')
+      const totR = rStat.get('totalYards')
+      const passL = lStat.get('netPassingYards')
+      const passR = rStat.get('netPassingYards')
+      const rushL = lStat.get('rushingYards')
+      const rushR = rStat.get('rushingYards')
+      if (totL && totR) lines.push(`总码数 ${totL}-${totR}  传球 ${passL ?? '-'}-${passR ?? '-'}`)
+      const fdL = lStat.get('firstDowns')
+      const fdR = rStat.get('firstDowns')
+      const toL = lStat.get('turnovers')
+      const toR = rStat.get('turnovers')
+      if (rushL && rushR) lines.push(`冲球 ${rushL}-${rushR}  首攻 ${fdL ?? '-'}-${fdR ?? '-'}  失误 ${toL ?? 0}-${toR ?? 0}`)
+    }
+
+    const scoringPlays: any[] = Array.isArray(data?.scoringPlays) ? data.scoringPlays : []
+    if (scoringPlays.length) {
+      lines.push('--- 得分回合 ---')
+      for (const sp of scoringPlays.slice(-6)) {
+        const q = sp?.period?.number ? `Q${sp.period.number}` : ''
+        const clk = sp?.clock?.displayValue ?? ''
+        const tid = String(sp?.team?.id ?? '')
+        const tZh = tid === leftId ? lZh : tid === rightId ? rZh : ''
+        const typeAbbr = String(sp?.type?.abbreviation ?? '')
+        const typeZh = typeAbbr === 'TD' ? '达阵' : typeAbbr === 'FG' ? '射门' : typeAbbr === 'SF' ? '安全分' : typeAbbr
+        const sc = `${sp?.awayScore ?? ''}-${sp?.homeScore ?? ''}`
+        lines.push(`${q} ${clk} ${tZh} ${typeZh} (${sc})`.replace(/\s+/g, ' ').trim())
+      }
+    }
+  }
+
+  // ── 4. Pre-game or fallback Season Leaders (cleanly translated to Chinese) ──
+  if (st === 'pre' && Array.isArray(data?.leaders) && data.leaders.length) {
+    lines.push('--- 赛季核心数据 ---')
     for (const teamBlock of data.leaders.slice(0, 2)) {
+      const tid = String(teamBlock?.team?.id ?? '')
       const tZh = resolveTeamZhName(
         sport,
-        String(teamBlock?.team?.id ?? ''),
+        tid,
         teamBlock?.team?.shortDisplayName || teamBlock?.team?.displayName,
         teamBlock?.team?.abbreviation,
       )
@@ -857,30 +1156,31 @@ export async function fetchMatchDetail(
       for (const cat of cats) {
         const top = cat?.leaders?.[0]
         if (!top) continue
-        const name = top?.athlete?.shortName ?? top?.athlete?.displayName ?? ''
-        const val = top?.displayValue ?? ''
-        const rawCat = String(cat?.shortDisplayName ?? cat?.displayName ?? '')
-        const catZh =
-          rawCat === 'PTS' || rawCat === 'Pts'
-            ? '得分'
-            : rawCat === 'REB' || rawCat === 'Reb'
-              ? '篮板'
-              : rawCat === 'AST' || rawCat === 'Ast'
-                ? '助攻'
-                : rawCat === 'YDS'
-                  ? '码'
-                  : rawCat
-        if (name && val) {
-          const row = `${tZh} ${name}：${val} ${catZh}`.trim()
-          lines.push(row)
-          highlights.push(row)
+        const name = String(top?.athlete?.shortName ?? top?.athlete?.displayName ?? '').trim()
+        const rawVal = String(top?.displayValue ?? '').trim()
+        const rawCat = String(cat?.displayName ?? cat?.shortDisplayName ?? '').trim()
+        if (!name || !rawVal) continue
+
+        let valZh = rawVal
+        if (sport === 'nfl') {
+          valZh = translateNflLeaderSummary(rawVal, rawCat)
+        } else if (sport === 'nba') {
+          const catZh = /point/i.test(rawCat) ? '分' : /rebound/i.test(rawCat) ? '板' : /assist/i.test(rawCat) ? '助' : ''
+          valZh = `${rawVal}${catZh}`
+        } else if (sport === 'soccer') {
+          const catZh = /goal/i.test(rawCat) ? '球' : /assist/i.test(rawCat) ? '助' : /shot/i.test(rawCat) ? '射门' : /pass/i.test(rawCat) ? '传球' : ''
+          valZh = `${rawVal}${catZh}`
         }
+        const row = `${tZh} ${name}：${valZh}`
+        lines.push(row)
+        highlights.push(row)
       }
     }
   }
 
-  const startIso = headerComp?.date
-  if (startIso) lines.push(`时间：${formatShortTime(startIso, tzOffsetMinutes, Date.now())}`)
+  if (startIso) {
+    lines.push(`开赛时间：${formatShortTime(startIso, tzOffsetMinutes, Date.now())}`)
+  }
 
   return { lines, highlights }
 }

@@ -205,7 +205,17 @@ export class PhoneUI {
     const detailHtml = isOpen
       ? `
         <div class="match-detail">
-          ${detailLines.map((l) => `<div class="detail-line">${escapeHtml(l)}</div>`).join('')}
+          ${detailLines
+            .filter((l) => l !== '===PAGE===')
+            .map((l) => {
+              if (l === '---') return '<div class="detail-sep"></div>'
+              if (l.startsWith('---')) {
+                const title = l.replace(/^-+\s*/, '').replace(/\s*-+$/, '').trim()
+                return `<div class="detail-sec">${escapeHtml(title)}</div>`
+              }
+              return `<div class="detail-line">${escapeHtml(l)}</div>`
+            })
+            .join('')}
         </div>
       `
       : ''

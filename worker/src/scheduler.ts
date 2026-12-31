@@ -47,7 +47,7 @@ function dayKeyForTz(nowMs: number, tzOffsetMinutes: number): string {
 }
 
 function laneStorageKey(sport: SportKey, watchlistHash: string): string {
-  return `lane:v2:${sport}:${watchlistHash}`
+  return `lane:v3:${sport}:${watchlistHash}`
 }
 
 export function hashWatchlist(watchlist: WatchlistConfig): string {

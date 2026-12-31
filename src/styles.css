@@ -584,6 +584,21 @@ body {
 
 .detail-line {
   white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+.detail-sec {
+  margin-top: 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--g2-green);
+}
+
+.detail-sep {
+  height: 1px;
+  background: var(--hairline);
+  margin: 5px 0;
 }
 
 .empty-state {
